@@ -6,7 +6,7 @@ Florie helps someone understand what flowers commonly symbolize and choose a tho
 
 ## 0:35–1:25 — The catalog interaction
 
-Show the 12-flower grid and open one flower. Explain that the first version expanded into a generic information panel. The revision uses a small bloom animation and unfolds a handwritten botanical note beside the flower. Mention that only one note opens at a time and it also works from the keyboard.
+Show the 13-flower grid and open one flower. Explain that the first version expanded into a generic information panel. The revision uses a small bloom animation and unfolds a handwritten botanical note beside the flower. Mention that only one note opens at a time and it also works from the keyboard.
 
 ## 1:25–2:05 — Filters and responsive CSS
 

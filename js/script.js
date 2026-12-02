@@ -13,7 +13,7 @@ function flowerCardMarkup(flower) {
         aria-controls="${flower.id}-details"
       >
         <span class="flower-card__image-wrap">
-          <img src="${flower.image}" alt="${flower.alt}" width="512" height="512">
+          <img src="${flower.image}" alt="" width="512" height="512" loading="lazy" decoding="async">
         </span>
         <span class="flower-card__name">${flower.name}</span>
         <span class="flower-card__hint">Open this flower</span>
@@ -93,7 +93,7 @@ function toggleFlowerCard(documentObject, selectedButton) {
     setFlowerCardState(documentObject, selectedButton, true);
   }
 
-  const status = documentObject.querySelector('#filter-status');
+  const status = documentObject.querySelector('#card-status');
   if (status) {
     const name = selectedButton.dataset?.flowerName || selectedButton.flowerName || 'Flower';
     status.textContent = shouldOpen ? `${name} opened.` : `${name} closed.`;
@@ -234,7 +234,7 @@ function recommendationMarkup(recommendation) {
   const { flower, matches } = recommendation;
   return `
     <article class="recommendation-card">
-      <img src="${flower.image}" alt="" width="256" height="256">
+      <img src="${flower.image}" alt="" width="256" height="256" loading="lazy" decoding="async">
       <div>
         <h3>${flower.name}</h3>
         <p class="recommendation-card__meaning">${flower.meaning}</p>

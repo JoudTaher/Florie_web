@@ -1,6 +1,6 @@
 # Florie
 
-Florie is a two-page educational flower guide built with HTML, CSS, and JavaScript. The catalog contains 12 original watercolor-style flower illustrations. Each flower opens into a handwritten botanical note with its meaning, symbolism, scent, and suitable occasions.
+Florie is a two-page educational flower guide built with HTML, CSS, and JavaScript. The catalog contains 13 original watercolor-style flower illustrations. Each flower opens into a handwritten botanical note with its meaning, symbolism, scent, and suitable occasions.
 
 The second page asks about the gift and recommends three flowers. The matching is deliberately simple: purpose, occasion, relationship, closeness, color, and scent each count as one match. Results are sorted by the number of matches and explain every match they used. Age and gender are optional context and do not rank flowers.
 

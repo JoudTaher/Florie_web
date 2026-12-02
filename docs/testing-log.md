@@ -6,15 +6,17 @@ Tested December 2, 2026.
 
 | Check | Result | Evidence |
 | --- | --- | --- |
-| Automated JavaScript and structure checks | Pass | `npm test`: 11 tests, 11 passed, 0 failed |
+| Automated JavaScript and structure checks | Pass | `npm test`: 13 tests, 13 passed, 0 failed |
 | Catalog open and close behavior | Pass | One real button opens at a time; the same button closes it; focus stays on the button; Escape closes the open note |
-| Catalog filters | Pass | Gratitude showed Rose, Daisy, Carnation, Camellia, and Sunflower and announced “Showing 5 of 12 flowers.” |
+| Catalog filters | Pass | Gratitude showed Rose, Daisy, Carnation, Camellia, and Sunflower and announced “Showing 5 of 13 flowers.” |
+| Form choice coverage | Pass | Every purpose, occasion, relationship, closeness, color, and scent option matches at least one flower; Hyacinth supplies the sourced apology match |
 | Form labels and reading order | Pass | Browser accessibility tree exposed every select with its visible label and kept headings in logical order |
 | Form result focus | Pass | After submission, focus moved to “Your flower suggestions” and the three explanations were announced in order |
 | Recommendation example | Pass | Love + anniversary + partner + very close + red + fragrant returned Rose, Peony, and Camellia with visible matching reasons |
 | Large-screen layout | Pass | Four-column catalog; an open note occupies two columns instead of the entire row |
 | Small-screen layout | Pass | At 390 × 844, document width equaled viewport width (390 px), with no horizontal scrolling; catalog used two 171 px columns |
 | Browser console | Pass | No errors or warnings on the catalog or completed recommendation flow |
+| Image delivery | Pass | Images resized from 1254 px to 700 px, total PNG weight reduced to about 5.5 MiB, and catalog images use lazy loading and asynchronous decoding |
 | CSS syntax | Pass | Brace-balance check completed with no unclosed or extra braces |
 | Reduced-motion support | Pass by code inspection | `prefers-reduced-motion: reduce` shortens all animation and transition durations |
 

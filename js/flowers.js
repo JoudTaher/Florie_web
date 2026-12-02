@@ -226,6 +226,25 @@ const flowers = [
     genderTags: ['woman', 'man', 'nonbinary', 'other', 'no-preference'],
     colorTags: ['purple'],
     scentTags: ['fragrant']
+  },
+  {
+    id: 'hyacinth',
+    name: 'Hyacinth',
+    image: 'images/flowers/hyacinth.png',
+    alt: 'A violet purple watercolor hyacinth flower cluster',
+    meaning: 'Sorrow and forgiveness',
+    symbolism: 'Purple hyacinths are traditionally connected with sorrow, regret, and a request for forgiveness. As with other flower meanings, the association depends on color and tradition.',
+    scent: 'Hyacinths are known for a strong, sweet floral fragrance.',
+    occasions: ['Apology', 'Sympathy', 'Just because'],
+    meaningTags: ['remembrance', 'calm'],
+    occasionTags: ['sympathy', 'just-because'],
+    purposeTags: ['apology', 'support', 'remembrance'],
+    relationshipTags: ['partner', 'family', 'friend', 'coworker', 'acquaintance'],
+    closenessTags: ['very-close', 'close', 'somewhat-close', 'not-close'],
+    ageTags: ['teen', 'adult', 'older-adult'],
+    genderTags: ['woman', 'man', 'nonbinary', 'other', 'no-preference'],
+    colorTags: ['purple'],
+    scentTags: ['fragrant']
   }
 ];
 
