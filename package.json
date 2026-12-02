@@ -1,0 +1,9 @@
+{
+  "name": "florie",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Accessible flower catalog and recommendation tool.",
+  "scripts": {
+    "test": "node --test"
+  }
+}

@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Answer a few questions and let Florie suggest meaningful flowers.">
+  <title>Find a Flower | Florie</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <a class="wordmark" href="index.html">Florie</a>
+    <nav aria-label="Main navigation">
+      <ul class="nav-list">
+        <li><a href="index.html">Flower catalog</a></li>
+        <li><a href="recommend.html" aria-current="page">Find a flower</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <section class="intro intro--narrow" aria-labelledby="form-heading">
+      <p class="eyebrow">A thoughtful starting point</p>
+      <h1 id="form-heading">Who are the flowers for?</h1>
+      <p>Tell Florie a little about the person and the moment. Your answers will be used only to suggest flowers on this page.</p>
+    </section>
+
+    <section class="form-section" aria-label="Flower recommendation questions">
+      <form id="recommendation-form">
+        <div class="form-row">
+          <div class="field">
+            <label for="age-group">Age group</label>
+            <select id="age-group" name="ageGroup" required>
+              <option value="">Choose an age group</option>
+              <option value="child">Child</option>
+              <option value="teen">Teen</option>
+              <option value="adult">Adult</option>
+              <option value="older-adult">Older adult</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="gender">Sex or gender</label>
+            <select id="gender" name="gender" required>
+              <option value="">Choose an option</option>
+              <option value="woman">Woman</option>
+              <option value="man">Man</option>
+              <option value="nonbinary">Nonbinary</option>
+              <option value="other">Another identity</option>
+              <option value="no-preference">Prefer not to say</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="field">
+            <label for="relationship">Your relationship</label>
+            <select id="relationship" name="relationship" required>
+              <option value="">Choose a relationship</option>
+              <option value="partner">Partner</option>
+              <option value="family">Family member</option>
+              <option value="friend">Friend</option>
+              <option value="coworker">Coworker</option>
+              <option value="acquaintance">Acquaintance</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="closeness">How close are you?</label>
+            <select id="closeness" name="closeness" required>
+              <option value="">Choose closeness</option>
+              <option value="very-close">Very close</option>
+              <option value="close">Close</option>
+              <option value="somewhat-close">Somewhat close</option>
+              <option value="not-close">Not very close</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="field">
+            <label for="purpose">What do you want the flowers to express?</label>
+            <select id="purpose" name="purpose" required>
+              <option value="">Choose a purpose</option>
+              <option value="love">Love</option>
+              <option value="gratitude">Gratitude</option>
+              <option value="support">Support</option>
+              <option value="apology">An apology</option>
+              <option value="celebration">Celebration</option>
+              <option value="remembrance">Remembrance</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="occasion">Occasion</label>
+            <select id="occasion" name="occasion" required>
+              <option value="">Choose an occasion</option>
+              <option value="birthday">Birthday</option>
+              <option value="anniversary">Anniversary</option>
+              <option value="graduation">Graduation</option>
+              <option value="recovery">Recovery</option>
+              <option value="sympathy">Sympathy</option>
+              <option value="just-because">Just because</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="field">
+            <label for="color">Preferred color <span class="optional">(optional)</span></label>
+            <select id="color" name="color">
+              <option value="">No preference</option>
+              <option value="pink">Pink</option>
+              <option value="red">Red</option>
+              <option value="white">White</option>
+              <option value="yellow">Yellow</option>
+              <option value="purple">Purple</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="scent">Scent preference <span class="optional">(optional)</span></label>
+            <select id="scent" name="scent">
+              <option value="">No preference</option>
+              <option value="light">Light</option>
+              <option value="fragrant">Fragrant</option>
+              <option value="little-none">Little or no scent</option>
+            </select>
+          </div>
+        </div>
+
+        <button class="primary-button" type="submit">Recommend flowers</button>
+      </form>
+
+      <section id="recommendation-results" class="results" aria-live="polite" hidden>
+        <h2 tabindex="-1">Your flower suggestions</h2>
+        <div data-results-list></div>
+      </section>
+    </section>
+  </main>
+
+  <footer>
+    <p>Florie is an educational guide to flower meanings and thoughtful giving.</p>
+  </footer>
+</body>
+</html>
