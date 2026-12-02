@@ -19,6 +19,10 @@
   box-sizing: border-box;
 }
 
+[hidden] {
+  display: none !important;
+}
+
 html {
   color: var(--ink);
   background: var(--paper);
@@ -191,6 +195,12 @@ h2 {
   border: 0.08rem solid var(--line);
   border-radius: var(--radius);
   box-shadow: var(--shadow);
+  transition: box-shadow 240ms ease;
+}
+
+.flower-card--open {
+  grid-column: 1 / -1;
+  box-shadow: 0 1rem 2.5rem rgb(63 46 42 / 14%);
 }
 
 .flower-card__button {
@@ -211,6 +221,11 @@ h2 {
   width: 100%;
   aspect-ratio: 1;
   place-items: center;
+  transition: transform 280ms ease;
+}
+
+.flower-card__button[aria-expanded='true'] .flower-card__image-wrap {
+  transform: scale(1.035) rotate(0.6deg);
 }
 
 .flower-card img {
@@ -232,6 +247,7 @@ h2 {
 .flower-card__details {
   padding: 0 1.25rem 1.25rem;
   border-top: 0.08rem solid var(--line);
+  animation: reveal-details 280ms ease both;
 }
 
 .flower-card__details dl,
@@ -270,6 +286,18 @@ h2 {
   background: var(--rose-soft);
   border-radius: 999px;
   font-size: 0.85rem;
+}
+
+@keyframes reveal-details {
+  from {
+    opacity: 0;
+    transform: translateY(-0.5rem);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .form-section {
@@ -353,6 +381,18 @@ footer p {
 @media (min-width: 48rem) {
   .flower-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .flower-card--open {
+    display: grid;
+    grid-template-columns: minmax(14rem, 0.85fr) minmax(18rem, 1.15fr);
+    align-items: center;
+  }
+
+  .flower-card--open .flower-card__details {
+    padding: 1.5rem;
+    border-top: 0;
+    border-left: 0.08rem solid var(--line);
   }
 }
 

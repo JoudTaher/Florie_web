@@ -8,6 +8,7 @@ function flowerCardMarkup(flower) {
       <button
         class="flower-card__button"
         type="button"
+        data-flower-name="${flower.name}"
         aria-expanded="false"
         aria-controls="${flower.id}-details"
       >
@@ -54,10 +55,64 @@ function displayFlowerCards(documentObject, flowerList) {
   }
 }
 
+function setFlowerCardState(documentObject, button, isOpen) {
+  const detailsId = button.getAttribute('aria-controls');
+  const details = detailsId ? documentObject.querySelector(`#${detailsId}`) : null;
+  const card = button.closest?.('.flower-card');
+  const hint = button.querySelector?.('.flower-card__hint');
+
+  button.setAttribute('aria-expanded', String(isOpen));
+  if (details) details.hidden = !isOpen;
+  if (card) card.classList.toggle('flower-card--open', isOpen);
+  if (hint) hint.textContent = isOpen ? 'Close this flower' : 'Open this flower';
+}
+
+function toggleFlowerCard(documentObject, selectedButton) {
+  const shouldOpen = selectedButton.getAttribute('aria-expanded') !== 'true';
+
+  for (const button of documentObject.querySelectorAll('.flower-card__button')) {
+    setFlowerCardState(documentObject, button, false);
+  }
+
+  if (shouldOpen) {
+    setFlowerCardState(documentObject, selectedButton, true);
+  }
+
+  const status = documentObject.querySelector('#filter-status');
+  if (status) {
+    const name = selectedButton.dataset?.flowerName || selectedButton.flowerName || 'Flower';
+    status.textContent = shouldOpen ? `${name} opened.` : `${name} closed.`;
+  }
+}
+
+function initializeCatalog(documentObject, flowerList) {
+  displayFlowerCards(documentObject, flowerList);
+
+  const buttons = Array.from(documentObject.querySelectorAll('.flower-card__button'));
+  for (const button of buttons) {
+    button.addEventListener('click', () => toggleFlowerCard(documentObject, button));
+  }
+
+  documentObject.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape') return;
+
+    const openButton = buttons.find((button) => button.getAttribute('aria-expanded') === 'true');
+    if (openButton) {
+      toggleFlowerCard(documentObject, openButton);
+      openButton.focus();
+    }
+  });
+}
+
 if (typeof document !== 'undefined' && typeof window !== 'undefined') {
-  displayFlowerCards(document, window.FLORIE_FLOWERS || []);
+  initializeCatalog(document, window.FLORIE_FLOWERS || []);
 }
 
 if (typeof module !== 'undefined' && module.exports) {
-  module.exports = { displayFlowerCards, flowerCardMarkup };
+  module.exports = {
+    displayFlowerCards,
+    flowerCardMarkup,
+    initializeCatalog,
+    toggleFlowerCard
+  };
 }
