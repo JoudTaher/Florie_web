@@ -5,15 +5,16 @@ const path = require('node:path');
 
 const flowerModulePath = path.resolve(__dirname, '..', 'js', 'flowers.js');
 
-test('provides complete starter flower information', () => {
+test('provides a complete 12 to 16 flower catalog', () => {
   if (!fs.existsSync(flowerModulePath)) {
     assert.fail('js/flowers.js is missing');
   }
 
   const { flowers } = require(flowerModulePath);
-  const requiredNames = ['Rose', 'Tulip', 'Lily'];
+  const requiredNames = ['Rose', 'Tulip', 'Lily', 'Orchid', 'Peony', 'Daisy', 'Carnation', 'Chrysanthemum', 'Lotus', 'Camellia', 'Sunflower', 'Lavender'];
   const requiredFields = ['id', 'name', 'image', 'alt', 'meaning', 'symbolism', 'scent', 'occasions'];
 
+  assert.ok(flowers.length >= 12 && flowers.length <= 16);
   assert.deepEqual(flowers.map((flower) => flower.name), requiredNames);
 
   for (const flower of flowers) {
@@ -27,7 +28,7 @@ test('provides complete starter flower information', () => {
   }
 });
 
-test('uses a unique id for every starter flower', () => {
+test('uses a unique id for every flower', () => {
   if (!fs.existsSync(flowerModulePath)) {
     assert.fail('js/flowers.js is missing');
   }

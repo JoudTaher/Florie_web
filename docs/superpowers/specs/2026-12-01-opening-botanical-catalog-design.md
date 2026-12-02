@@ -22,6 +22,9 @@ This design comes from the project proposal, the grading rubric, and the decisio
 - The recommendation form is a second page.
 - The form asks about age, sex or gender, purpose, occasion, relationship, closeness, and preferences.
 - All flower illustrations follow one soft, minimal watercolor/colored-pencil style.
+- Flowers keep their recognizable natural colors; consistency comes from the illustration technique, not one pink palette.
+- Opening a card should feel like unfolding a handwritten botanical note, not opening a dashboard panel.
+- Cursive type is used for expressive headings and flower names, while longer text stays in a readable sans-serif font.
 - The reference images and E Greet are inspiration, not material to copy.
 
 ## Page 1: Flower Catalog
@@ -52,6 +55,8 @@ The form asks about:
 
 JavaScript compares the answers with the information attached to each flower and returns suitable choices. Each recommendation explains which answers matched the flower’s meaning or usual occasion. The form uses clear labels, validation messages, keyboard access, and an announced results area.
 
+The matching is intentionally transparent: each answer adds points when it matches a flower's tags, the highest scores are shown first, and the result lists the matching answers. Age and gender must never be used to stereotype a recipient; they may only break an otherwise equal score or be treated as optional context.
+
 ## Visual Direction
 
 The site is minimal and consistent:
@@ -62,6 +67,8 @@ The site is minimal and consistent:
 - Equal image size and spacing across cards
 - One shared card style
 - Subtle motion rather than large effects
+- A bloom animation followed by a paper-note unfolding animation
+- Simple written lines instead of rows of pill-shaped labels
 
 Artwork must be original or appropriately licensed. Reference-site images will not be copied.
 

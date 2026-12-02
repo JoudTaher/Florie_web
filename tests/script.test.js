@@ -1,7 +1,8 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 
-const { toggleFlowerCard } = require('../js/script.js');
+const { filterFlowers, filterSummary, toggleFlowerCard } = require('../js/script.js');
+const { flowers } = require('../js/flowers.js');
 
 class FakeCard {
   constructor() {
@@ -87,4 +88,20 @@ test('opening another flower closes the first card', () => {
   assert.equal(documentObject.details['rose-details'].hidden, true);
   assert.equal(documentObject.tulipButton.getAttribute('aria-expanded'), 'true');
   assert.equal(documentObject.details['tulip-details'].hidden, false);
+});
+
+test('filters flowers by meaning and occasion', () => {
+  assert.deepEqual(
+    filterFlowers(flowers, 'gratitude', 'all').map((flower) => flower.name),
+    ['Rose', 'Daisy', 'Carnation', 'Camellia', 'Sunflower']
+  );
+
+  assert.deepEqual(
+    filterFlowers(flowers, 'all', 'sympathy').map((flower) => flower.name),
+    ['Lily', 'Chrysanthemum', 'Lavender']
+  );
+});
+
+test('describes a zero-result filter clearly', () => {
+  assert.equal(filterSummary([], 12), 'No flowers match those filters. Try another combination.');
 });

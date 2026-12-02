@@ -12,3 +12,9 @@ Flower symbolism is not universal. Meanings change by time, culture, flower colo
 
 - [RHS, “Fragrant Plants”](https://www.rhs.org.uk/plants/for-places/for-scent-fragrance) — many roses are fragrant and many tulip cultivars are scented.
 - [RHS, “How to Grow Lilies”](https://www.rhs.org.uk/plants/lilies/how-to-grow-lilies) — lily scent varies by group; Oriental and trumpet lilies are strongly scented.
+
+## Illustration credits
+
+- The flower images in `images/flowers/` are original AI-generated digital botanical illustrations created for Florie from written prompts.
+- The user's reference image and [E Greet's bouquet creator](https://egreet.in/bouquet/create) informed the broad soft watercolor/colored-pencil direction only. Their image files and exact designs were not copied into the project.
+- If exact illustrations from another designer are used later, add the designer's name, the direct source link, the license or written permission, and any wording the designer requires here. Attribution by itself does not establish permission to reuse an image.

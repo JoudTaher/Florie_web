@@ -1,7 +1,7 @@
 'use strict';
 
 function flowerCardMarkup(flower) {
-  const occasions = flower.occasions.map((occasion) => `<li>${occasion}</li>`).join('');
+  const occasions = flower.occasions.join(' · ');
 
   return `
     <article class="flower-card" data-flower-id="${flower.id}">
@@ -20,27 +20,42 @@ function flowerCardMarkup(flower) {
       </button>
 
       <div class="flower-card__details" id="${flower.id}-details" hidden>
+        <p class="flower-card__inside-title">A note from ${flower.name}</p>
+        <p class="flower-card__meaning">${flower.meaning}</p>
+        <p>${flower.symbolism}</p>
         <dl>
-          <div>
-            <dt>Meaning</dt>
-            <dd>${flower.meaning}</dd>
-          </div>
-          <div>
-            <dt>What it symbolizes</dt>
-            <dd>${flower.symbolism}</dd>
-          </div>
           <div>
             <dt>Scent</dt>
             <dd>${flower.scent}</dd>
           </div>
+          <div>
+            <dt>Chosen for</dt>
+            <dd>${occasions}</dd>
+          </div>
         </dl>
-        <div class="flower-card__occasions">
-          <h3>Often chosen for</h3>
-          <ul>${occasions}</ul>
-        </div>
       </div>
     </article>
   `;
+}
+
+function filterFlowers(flowerList, meaning = 'all', occasion = 'all') {
+  return flowerList.filter((flower) => {
+    const meaningMatches = meaning === 'all' || flower.meaningTags.includes(meaning);
+    const occasionMatches = occasion === 'all' || flower.occasionTags.includes(occasion);
+    return meaningMatches && occasionMatches;
+  });
+}
+
+function filterSummary(visibleFlowers, total) {
+  if (visibleFlowers.length === 0) {
+    return 'No flowers match those filters. Try another combination.';
+  }
+
+  if (visibleFlowers.length === total) {
+    return `Showing all ${total} flowers.`;
+  }
+
+  return `Showing ${visibleFlowers.length} of ${total} flowers.`;
 }
 
 function displayFlowerCards(documentObject, flowerList) {
@@ -87,15 +102,12 @@ function toggleFlowerCard(documentObject, selectedButton) {
 
 function initializeCatalog(documentObject, flowerList) {
   displayFlowerCards(documentObject, flowerList);
-
-  const buttons = Array.from(documentObject.querySelectorAll('.flower-card__button'));
-  for (const button of buttons) {
-    button.addEventListener('click', () => toggleFlowerCard(documentObject, button));
-  }
+  connectFlowerButtons(documentObject);
 
   documentObject.addEventListener('keydown', (event) => {
     if (event.key !== 'Escape') return;
 
+    const buttons = Array.from(documentObject.querySelectorAll('.flower-card__button'));
     const openButton = buttons.find((button) => button.getAttribute('aria-expanded') === 'true');
     if (openButton) {
       toggleFlowerCard(documentObject, openButton);
@@ -104,15 +116,49 @@ function initializeCatalog(documentObject, flowerList) {
   });
 }
 
+function connectFlowerButtons(documentObject) {
+  const buttons = Array.from(documentObject.querySelectorAll('.flower-card__button'));
+  for (const button of buttons) {
+    button.addEventListener('click', () => toggleFlowerCard(documentObject, button));
+  }
+}
+
+function initializeFilters(documentObject, flowerList) {
+  const meaningSelect = documentObject.querySelector('#meaning-filter');
+  const occasionSelect = documentObject.querySelector('#occasion-filter');
+  if (!meaningSelect || !occasionSelect) return;
+
+  const applyFilters = () => {
+    const visibleFlowers = filterFlowers(flowerList, meaningSelect.value, occasionSelect.value);
+    displayFlowerCards(documentObject, visibleFlowers);
+    connectFlowerButtons(documentObject);
+
+    const status = documentObject.querySelector('#filter-status');
+    if (status) {
+      status.textContent = filterSummary(visibleFlowers, flowerList.length);
+    }
+
+    meaningSelect.closest('.filter-field')?.classList.toggle('filter-field--active', meaningSelect.value !== 'all');
+    occasionSelect.closest('.filter-field')?.classList.toggle('filter-field--active', occasionSelect.value !== 'all');
+  };
+
+  meaningSelect.addEventListener('change', applyFilters);
+  occasionSelect.addEventListener('change', applyFilters);
+}
+
 if (typeof document !== 'undefined' && typeof window !== 'undefined') {
   initializeCatalog(document, window.FLORIE_FLOWERS || []);
+  initializeFilters(document, window.FLORIE_FLOWERS || []);
 }
 
 if (typeof module !== 'undefined' && module.exports) {
   module.exports = {
     displayFlowerCards,
+    filterFlowers,
+    filterSummary,
     flowerCardMarkup,
     initializeCatalog,
+    initializeFilters,
     toggleFlowerCard
   };
 }
