@@ -7,5 +7,6 @@ Record the time you personally spend planning, researching, coding, testing, and
 |  | Project planning and proposal |  |  |  |
 |  | Two-page HTML and CSS structure |  |  |  |
 |  | Opening cards, catalog filters, and flower illustrations |  |  |  |
+|  | Recommendation form, matching rules, and result explanations |  |  |  |
 
 **Running total:** 0 hours recorded

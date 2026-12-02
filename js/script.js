@@ -146,9 +146,133 @@ function initializeFilters(documentObject, flowerList) {
   occasionSelect.addEventListener('change', applyFilters);
 }
 
+const REQUIRED_RECOMMENDATION_FIELDS = ['purpose', 'occasion', 'relationship', 'closeness'];
+
+function getMissingRequiredAnswers(answers) {
+  return REQUIRED_RECOMMENDATION_FIELDS.filter((field) => !answers[field]);
+}
+
+function readableChoice(value) {
+  const labels = {
+    anniversary: 'anniversary',
+    birthday: 'birthday',
+    graduation: 'graduation',
+    recovery: 'recovery',
+    sympathy: 'sympathy',
+    'just-because': 'just-because moment',
+    partner: 'partner',
+    family: 'family member',
+    friend: 'friend',
+    coworker: 'coworker',
+    acquaintance: 'acquaintance',
+    'very-close': 'very close relationship',
+    close: 'close relationship',
+    'somewhat-close': 'somewhat close relationship',
+    'not-close': 'less close relationship',
+    fragrant: 'fragrant scent',
+    light: 'light scent',
+    'little-none': 'little or no scent'
+  };
+
+  return labels[value] || value.replaceAll('-', ' ');
+}
+
+function withIndefiniteArticle(value) {
+  const readable = readableChoice(value);
+  return `${/^[aeiou]/i.test(readable) ? 'an' : 'a'} ${readable}`;
+}
+
+function getRecommendations(answers, flowerList) {
+  const matchRules = [
+    {
+      answer: 'purpose',
+      tags: 'purposeTags',
+      explain: (value) => `expresses ${readableChoice(value)}`
+    },
+    {
+      answer: 'occasion',
+      tags: 'occasionTags',
+      explain: (value) => `fits ${withIndefiniteArticle(value)}`
+    },
+    {
+      answer: 'relationship',
+      tags: 'relationshipTags',
+      explain: (value) => `works for a ${readableChoice(value)}`
+    },
+    {
+      answer: 'closeness',
+      tags: 'closenessTags',
+      explain: (value) => `suits a ${readableChoice(value)}`
+    },
+    {
+      answer: 'color',
+      tags: 'colorTags',
+      explain: (value) => `matches a ${readableChoice(value)} color preference`
+    },
+    {
+      answer: 'scent',
+      tags: 'scentTags',
+      explain: (value) => `matches a ${readableChoice(value)} preference`
+    }
+  ];
+
+  return flowerList
+    .map((flower, originalIndex) => {
+      const matches = matchRules
+        .filter((rule) => answers[rule.answer] && flower[rule.tags].includes(answers[rule.answer]))
+        .map((rule) => rule.explain(answers[rule.answer]));
+
+      return { flower, matches, score: matches.length, originalIndex };
+    })
+    .filter((result) => result.score > 0)
+    .sort((first, second) => second.score - first.score || first.originalIndex - second.originalIndex)
+    .slice(0, 3)
+    .map(({ originalIndex, ...result }) => result);
+}
+
+function recommendationMarkup(recommendation) {
+  const { flower, matches } = recommendation;
+  return `
+    <article class="recommendation-card">
+      <img src="${flower.image}" alt="" width="256" height="256">
+      <div>
+        <h3>${flower.name}</h3>
+        <p class="recommendation-card__meaning">${flower.meaning}</p>
+        <p><strong>Why it fits:</strong> ${matches.join('; ')}.</p>
+      </div>
+    </article>
+  `;
+}
+
+function initializeRecommendationForm(documentObject, flowerList) {
+  const form = documentObject.querySelector('#recommendation-form');
+  const results = documentObject.querySelector('#recommendation-results');
+  if (!form || !results) return;
+
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+
+    const answers = Object.fromEntries(new FormData(form).entries());
+    const missing = getMissingRequiredAnswers(answers);
+    if (missing.length > 0) {
+      const firstMissing = form.elements.namedItem(missing[0]);
+      firstMissing?.focus();
+      firstMissing?.reportValidity?.();
+      return;
+    }
+
+    const recommendations = getRecommendations(answers, flowerList);
+    const list = results.querySelector('[data-results-list]');
+    list.innerHTML = recommendations.map(recommendationMarkup).join('');
+    results.hidden = false;
+    results.querySelector('h2')?.focus();
+  });
+}
+
 if (typeof document !== 'undefined' && typeof window !== 'undefined') {
   initializeCatalog(document, window.FLORIE_FLOWERS || []);
   initializeFilters(document, window.FLORIE_FLOWERS || []);
+  initializeRecommendationForm(document, window.FLORIE_FLOWERS || []);
 }
 
 if (typeof module !== 'undefined' && module.exports) {
@@ -157,8 +281,11 @@ if (typeof module !== 'undefined' && module.exports) {
     filterFlowers,
     filterSummary,
     flowerCardMarkup,
+    getMissingRequiredAnswers,
+    getRecommendations,
     initializeCatalog,
     initializeFilters,
+    initializeRecommendationForm,
     toggleFlowerCard
   };
 }

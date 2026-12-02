@@ -128,6 +128,12 @@ h2 {
   padding-bottom: 2.5rem;
 }
 
+.intro--narrow h1 {
+  max-width: 12ch;
+  padding-left: 0.08em;
+  font-size: clamp(3rem, 6vw, 4.35rem);
+}
+
 .eyebrow {
   margin: 0 0 0.5rem;
   color: var(--sage);
@@ -367,19 +373,53 @@ h2 {
   max-width: 56rem;
 }
 
-form {
-  padding: clamp(1.25rem, 4vw, 2.25rem);
-  background: var(--card);
+.matching-note {
+  margin-bottom: 2.5rem;
+  padding: 1.4rem 1.5rem 1.2rem 2.5rem;
+  background:
+    linear-gradient(90deg, transparent 0 1.7rem, rgb(169 95 104 / 13%) 1.7rem 1.76rem, transparent 1.76rem),
+    repeating-linear-gradient(0deg, transparent 0 1.72rem, rgb(108 122 103 / 9%) 1.72rem 1.77rem),
+    #fffdf8;
   border: 0.08rem solid var(--line);
-  border-radius: 0.5rem;
-  box-shadow: 0 0.35rem 1.4rem rgb(63 46 42 / 6%);
+}
+
+.matching-note h2 {
+  margin-bottom: 0.25rem;
+  font-size: 1.7rem;
+}
+
+.matching-note p {
+  margin-bottom: 0;
+}
+
+form {
+  padding: 0;
 }
 
 .form-row {
   display: flex;
   flex-wrap: wrap;
   gap: 1.25rem;
-  margin-bottom: 1.25rem;
+}
+
+.question-group {
+  margin: 0;
+  padding: 1.75rem 0;
+  border: 0;
+  border-top: 0.08rem solid var(--line);
+}
+
+.question-group legend {
+  padding: 0 0.75rem 0 0;
+  font-family: var(--script-font);
+  font-size: clamp(1.5rem, 4vw, 2rem);
+}
+
+.question-note {
+  max-width: 45rem;
+  margin: 0 0 1rem;
+  color: var(--muted);
+  font-size: 0.92rem;
 }
 
 .field {
@@ -404,9 +444,10 @@ select {
   min-height: 2.8rem;
   padding: 0.55rem 2.5rem 0.55rem 0.75rem;
   color: var(--ink);
-  background: var(--paper);
-  border: 0.08rem solid var(--line);
-  border-radius: 0.55rem;
+  background: transparent;
+  border: 0;
+  border-bottom: 0.08rem solid var(--line);
+  border-radius: 0;
 }
 
 .primary-button {
@@ -426,9 +467,50 @@ select {
 
 .results {
   margin-top: 2rem;
-  padding: 1.5rem;
-  background: var(--rose-soft);
-  border-radius: var(--radius);
+  padding-top: 2rem;
+  background: transparent;
+  border-top: 0.08rem solid var(--line);
+}
+
+.results > h2 {
+  margin-bottom: 1.5rem;
+}
+
+[data-results-list] {
+  display: grid;
+  gap: 1rem;
+}
+
+.recommendation-card {
+  display: flex;
+  gap: 1.25rem;
+  align-items: center;
+  padding: 1rem;
+  background: var(--card);
+  border: 0.08rem solid var(--line);
+}
+
+.recommendation-card img {
+  width: clamp(6rem, 20vw, 9rem);
+  height: auto;
+  flex: 0 0 auto;
+}
+
+.recommendation-card h3 {
+  margin: 0;
+  font-family: var(--script-font);
+  font-size: 1.75rem;
+  font-weight: 400;
+}
+
+.recommendation-card p {
+  margin-bottom: 0.45rem;
+}
+
+.recommendation-card__meaning {
+  color: var(--rose-dark);
+  font-family: var(--script-font);
+  font-size: 1.2rem;
 }
 
 footer {

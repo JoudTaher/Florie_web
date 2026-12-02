@@ -1,7 +1,13 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 
-const { filterFlowers, filterSummary, toggleFlowerCard } = require('../js/script.js');
+const {
+  filterFlowers,
+  filterSummary,
+  getMissingRequiredAnswers,
+  getRecommendations,
+  toggleFlowerCard
+} = require('../js/script.js');
 const { flowers } = require('../js/flowers.js');
 
 class FakeCard {
@@ -104,4 +110,30 @@ test('filters flowers by meaning and occasion', () => {
 
 test('describes a zero-result filter clearly', () => {
   assert.equal(filterSummary([], 12), 'No flowers match those filters. Try another combination.');
+});
+
+test('identifies an incomplete recommendation form', () => {
+  assert.deepEqual(
+    getMissingRequiredAnswers({ purpose: 'love', occasion: '', relationship: '', closeness: 'close' }),
+    ['occasion', 'relationship']
+  );
+});
+
+test('returns three explained recommendations from completed answers', () => {
+  const answers = {
+    purpose: 'love',
+    occasion: 'anniversary',
+    relationship: 'partner',
+    closeness: 'very-close',
+    color: 'red',
+    scent: 'fragrant'
+  };
+
+  const recommendations = getRecommendations(answers, flowers);
+
+  assert.equal(recommendations.length, 3);
+  assert.equal(recommendations[0].flower.name, 'Rose');
+  assert.ok(recommendations[0].matches.includes('expresses love'));
+  assert.ok(recommendations[0].matches.includes('fits an anniversary'));
+  assert.ok(recommendations[0].matches.includes('matches a red color preference'));
 });

@@ -36,3 +36,19 @@ Use this log for the code-quality and research portion of the rubric.
 **Fix or current conclusion:** Use cursive only for expressive headings, keep the paragraph type readable, and write occasions as a simple line instead of tags.
 
 **What I learned:** An interaction can work technically and still miss the project's personality; the motion and typography need to support the flower-card idea.
+
+## Design revision: the form felt automated and impersonal
+
+**Problem:** Eight dropdowns inside one large card made the form look like a generic generated dashboard.
+
+**What I expected:** A short, thoughtful conversation that still demonstrated form controls, Flexbox, and JavaScript.
+
+**Attempt 1:** Put every question into paired rows and show recommendations in one colored results box.
+
+**What happened:** The fields worked, but users could not see how their answers produced the result.
+
+**Attempt 2:** Divide the questions into four written prompts, use underlined controls, and explain the matching method before the form.
+
+**Fix or current conclusion:** Give one point for each matching purpose, occasion, relationship, closeness, color, or scent; sort by the total; show the strongest three; and list every match in the result. Age and gender remain optional context and do not rank flowers.
+
+**What I learned:** A simple algorithm feels more trustworthy when the interface shows both the rule and the evidence behind each recommendation.

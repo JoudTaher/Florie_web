@@ -16,5 +16,5 @@ Flower symbolism is not universal. Meanings change by time, culture, flower colo
 ## Illustration credits
 
 - The flower images in `images/flowers/` are original AI-generated digital botanical illustrations created for Florie from written prompts.
-- The user's reference image and [E Greet's bouquet creator](https://egreet.in/bouquet/create) informed the broad soft watercolor/colored-pencil direction only. Their image files and exact designs were not copied into the project.
+- The user's Pinterest flower-poster reference and [E Greet's bouquet creator](https://egreet.in/bouquet/create) informed the broad soft watercolor/colored-pencil direction only. Their image files, compositions, and exact designs were not copied into the project. Add the original poster artist and source link here when identified; Pinterest is the discovery platform, not necessarily the original source.
 - If exact illustrations from another designer are used later, add the designer's name, the direct source link, the license or written permission, and any wording the designer requires here. Attribution by itself does not establish permission to reuse an image.
