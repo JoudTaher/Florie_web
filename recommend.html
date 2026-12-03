@@ -24,81 +24,13 @@
 
   <main id="main-content">
     <section class="intro intro--narrow" aria-labelledby="form-heading">
-      <p class="eyebrow">A thoughtful starting point</p>
       <h1 id="form-heading">Who are the flowers for?</h1>
       <p>Tell Florie a little about the person and the moment. Your answers will be used only to suggest flowers on this page.</p>
     </section>
 
     <section class="form-section" aria-label="Flower recommendation questions">
-      <aside class="matching-note" aria-labelledby="matching-note-heading">
-        <h2 id="matching-note-heading">How Florie chooses</h2>
-        <p>Your purpose, occasion, relationship, closeness, color, and scent are each compared with the same details in the catalog. Every match counts once. Florie shows the three strongest matches and tells you exactly why they appeared—there is no hidden AI decision.</p>
-      </aside>
-
-      <form id="recommendation-form">
-        <fieldset class="question-group">
-          <legend>1. What should the flowers say?</legend>
-          <div class="form-row">
-            <div class="field">
-              <label for="purpose">The feeling</label>
-              <select id="purpose" name="purpose" required>
-                <option value="">Choose what you want to express</option>
-                <option value="love">Love</option>
-                <option value="gratitude">Gratitude</option>
-                <option value="support">Support</option>
-                <option value="apology">An apology</option>
-                <option value="celebration">Celebration</option>
-                <option value="remembrance">Remembrance</option>
-              </select>
-            </div>
-
-            <div class="field">
-              <label for="occasion">The moment</label>
-              <select id="occasion" name="occasion" required>
-                <option value="">Choose an occasion</option>
-                <option value="birthday">Birthday</option>
-                <option value="anniversary">Anniversary</option>
-                <option value="graduation">Graduation</option>
-                <option value="recovery">Recovery</option>
-                <option value="sympathy">Sympathy</option>
-                <option value="just-because">Just because</option>
-              </select>
-            </div>
-          </div>
-        </fieldset>
-
-        <fieldset class="question-group">
-          <legend>2. Who are they to you?</legend>
-          <div class="form-row">
-            <div class="field">
-              <label for="relationship">Your relationship</label>
-              <select id="relationship" name="relationship" required>
-                <option value="">Choose a relationship</option>
-                <option value="partner">Partner</option>
-                <option value="family">Family member</option>
-                <option value="friend">Friend</option>
-                <option value="coworker">Coworker</option>
-                <option value="acquaintance">Acquaintance</option>
-              </select>
-            </div>
-
-            <div class="field">
-              <label for="closeness">How close are you?</label>
-              <select id="closeness" name="closeness" required>
-                <option value="">Choose closeness</option>
-                <option value="very-close">Very close</option>
-                <option value="close">Close</option>
-                <option value="somewhat-close">Somewhat close</option>
-                <option value="not-close">Not very close</option>
-              </select>
-            </div>
-          </div>
-        </fieldset>
-
-        <fieldset class="question-group">
-          <legend>3. A little context <span class="optional">(optional)</span></legend>
-          <p class="question-note">These answers are included because they were part of the project brief. They do not rank the flowers—flowers are not limited to an age or gender.</p>
-          <div class="form-row">
+      <form id="recommendation-form" class="form-surface">
+        <div class="form-row">
           <div class="field">
             <label for="age-group">Age group <span class="optional">(optional)</span></label>
             <select id="age-group" name="ageGroup">
@@ -120,36 +52,86 @@
               <option value="other">Another identity</option>
             </select>
           </div>
+        </div>
+
+        <div class="form-row">
+          <div class="field">
+            <label for="relationship">Your relationship</label>
+            <select id="relationship" name="relationship" required>
+              <option value="">Choose a relationship</option>
+              <option value="partner">Partner</option>
+              <option value="family">Family member</option>
+              <option value="friend">Friend</option>
+              <option value="coworker">Coworker</option>
+              <option value="acquaintance">Acquaintance</option>
+            </select>
           </div>
-        </fieldset>
 
-        <fieldset class="question-group">
-          <legend>4. What do they enjoy? <span class="optional">(optional)</span></legend>
-          <div class="form-row">
-            <div class="field">
-              <label for="color">A color</label>
-              <select id="color" name="color">
-                <option value="">No preference</option>
-                <option value="pink">Pink</option>
-                <option value="red">Red</option>
-                <option value="white">White</option>
-                <option value="yellow">Yellow</option>
-                <option value="purple">Purple</option>
-              </select>
-            </div>
-
-            <div class="field">
-              <label for="scent">A scent</label>
-              <select id="scent" name="scent">
-                <option value="">No preference</option>
-                <option value="light">Light</option>
-                <option value="fragrant">Fragrant</option>
-                <option value="little-none">Little or no scent</option>
-              </select>
-            </div>
+          <div class="field">
+            <label for="closeness">How close are you?</label>
+            <select id="closeness" name="closeness" required>
+              <option value="">Choose closeness</option>
+              <option value="very-close">Very close</option>
+              <option value="close">Close</option>
+              <option value="somewhat-close">Somewhat close</option>
+              <option value="not-close">Not very close</option>
+            </select>
           </div>
-        </fieldset>
+        </div>
 
+        <div class="form-row">
+          <div class="field">
+            <label for="purpose">What should the flowers express?</label>
+            <select id="purpose" name="purpose" required>
+              <option value="">Choose a feeling</option>
+              <option value="love">Love</option>
+              <option value="gratitude">Gratitude</option>
+              <option value="support">Support</option>
+              <option value="apology">An apology</option>
+              <option value="celebration">Celebration</option>
+              <option value="remembrance">Remembrance</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="occasion">The occasion</label>
+            <select id="occasion" name="occasion" required>
+              <option value="">Choose an occasion</option>
+              <option value="birthday">Birthday</option>
+              <option value="anniversary">Anniversary</option>
+              <option value="graduation">Graduation</option>
+              <option value="recovery">Recovery</option>
+              <option value="sympathy">Sympathy</option>
+              <option value="just-because">Just because</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="field">
+            <label for="color">A color <span class="optional">(optional)</span></label>
+            <select id="color" name="color">
+              <option value="">No preference</option>
+              <option value="pink">Pink</option>
+              <option value="red">Red</option>
+              <option value="white">White</option>
+              <option value="yellow">Yellow</option>
+              <option value="purple">Purple</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="scent">A scent <span class="optional">(optional)</span></label>
+            <select id="scent" name="scent">
+              <option value="">No preference</option>
+              <option value="light">Light</option>
+              <option value="fragrant">Fragrant</option>
+              <option value="little-none">Little or no scent</option>
+            </select>
+          </div>
+        </div>
+
+        <p class="matching-explanation">Florie compares your answers with the catalog, then explains why each flower was chosen.</p>
         <button class="primary-button" type="submit">Show me three flowers</button>
       </form>
 
@@ -160,8 +142,16 @@
     </section>
   </main>
 
-  <footer>
-    <p>Florie is an educational guide to flower meanings and thoughtful giving.</p>
+  <footer class="site-footer">
+    <div>
+      <p class="footer-wordmark">Florie</p>
+      <p>Flower meanings for thoughtful giving.</p>
+    </div>
+    <nav class="footer-nav" aria-label="Footer navigation">
+      <a href="index.html">Catalog</a>
+      <a href="recommend.html">Find a flower</a>
+      <a href="docs/content-sources.md">Sources</a>
+    </nav>
   </footer>
 </body>
 </html>
