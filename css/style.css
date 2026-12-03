@@ -400,6 +400,12 @@ h2 {
   margin-bottom: 1.5rem;
 }
 
+.context-note {
+  margin: -0.65rem 0 1.5rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
 .field {
   display: flex;
   flex: 1 1 15rem;

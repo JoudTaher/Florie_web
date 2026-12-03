@@ -56,6 +56,7 @@ test('uses the compact paired-field recommendation form', () => {
   assert.match(recommendation, /<form\b[^>]*class="form-surface"/);
   assert.equal(rowCount, 4);
   assert.match(recommendation, /class="matching-explanation"/);
+  assert.match(recommendation, /Age and gender are optional context and do not change your matches\./);
 });
 
 test('provides useful footer navigation on both pages', () => {
