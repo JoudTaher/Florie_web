@@ -59,13 +59,13 @@ test('uses the compact paired-field recommendation form', () => {
   assert.match(recommendation, /Age and gender are optional context and do not change your matches\./);
 });
 
-test('provides useful footer navigation on both pages', () => {
+test('keeps useful footer navigation without publishing local documentation', () => {
   for (const fileName of pages) {
     const html = readPage(fileName);
     assert.match(html, /<nav\b[^>]*class="footer-nav"/);
     assert.match(html, /href="index\.html"/);
     assert.match(html, /href="recommend\.html"/);
-    assert.match(html, /href="docs\/content-sources\.md"/);
+    assert.doesNotMatch(html, /href="docs\//);
   }
 });
 
