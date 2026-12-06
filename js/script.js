@@ -123,6 +123,37 @@ function connectFlowerButtons(documentObject) {
   }
 }
 
+function setBouquetState(documentObject, button, isOpen) {
+  const detailsId = button.getAttribute('aria-controls');
+  const details = detailsId ? documentObject.querySelector(`#${detailsId}`) : null;
+  const card = button.closest?.('.bouquet-card');
+  const hint = button.querySelector?.('[data-bouquet-hint]');
+  const status = documentObject.querySelector('[data-bouquet-status]');
+
+  button.setAttribute('aria-expanded', String(isOpen));
+  if (details) details.hidden = !isOpen;
+  if (card) card.classList.toggle('bouquet-card--open', isOpen);
+  if (hint) hint.textContent = isOpen ? 'Close my bouquet' : 'Open my bouquet';
+  if (status) status.textContent = isOpen ? 'Bouquet note opened.' : 'Bouquet note closed.';
+}
+
+function initializeBouquetReveal(documentObject) {
+  const button = documentObject.querySelector('[data-bouquet-button]');
+  if (!button) return;
+
+  button.addEventListener('click', () => {
+    const shouldOpen = button.getAttribute('aria-expanded') !== 'true';
+    setBouquetState(documentObject, button, shouldOpen);
+  });
+
+  documentObject.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape' || button.getAttribute('aria-expanded') !== 'true') return;
+
+    setBouquetState(documentObject, button, false);
+    button.focus();
+  });
+}
+
 function initializeFilters(documentObject, flowerList) {
   const meaningSelect = documentObject.querySelector('#meaning-filter');
   const occasionSelect = documentObject.querySelector('#occasion-filter');
@@ -273,6 +304,7 @@ if (typeof document !== 'undefined' && typeof window !== 'undefined') {
   initializeCatalog(document, window.FLORIE_FLOWERS || []);
   initializeFilters(document, window.FLORIE_FLOWERS || []);
   initializeRecommendationForm(document, window.FLORIE_FLOWERS || []);
+  initializeBouquetReveal(document);
 }
 
 if (typeof module !== 'undefined' && module.exports) {
@@ -284,6 +316,7 @@ if (typeof module !== 'undefined' && module.exports) {
     getMissingRequiredAnswers,
     getRecommendations,
     initializeCatalog,
+    initializeBouquetReveal,
     initializeFilters,
     initializeRecommendationForm,
     toggleFlowerCard

@@ -6,6 +6,7 @@ const {
   filterSummary,
   getMissingRequiredAnswers,
   getRecommendations,
+  initializeBouquetReveal,
   toggleFlowerCard
 } = require('../js/script.js');
 const { flowers } = require('../js/flowers.js');
@@ -75,6 +76,71 @@ class FakeDocument {
   }
 }
 
+class FakeBouquetButton {
+  constructor() {
+    this.attributes = new Map([
+      ['aria-controls', 'bouquet-details'],
+      ['aria-expanded', 'false']
+    ]);
+    this.hint = { textContent: 'Open my bouquet' };
+    this.listeners = {};
+    this.focused = false;
+    this.card = new FakeCard();
+  }
+
+  getAttribute(name) {
+    return this.attributes.get(name) ?? null;
+  }
+
+  setAttribute(name, value) {
+    this.attributes.set(name, String(value));
+  }
+
+  addEventListener(type, handler) {
+    this.listeners[type] = handler;
+  }
+
+  click() {
+    this.listeners.click?.();
+  }
+
+  querySelector(selector) {
+    return selector === '[data-bouquet-hint]' ? this.hint : null;
+  }
+
+  closest(selector) {
+    return selector === '.bouquet-card' ? this.card : null;
+  }
+
+  focus() {
+    this.focused = true;
+  }
+}
+
+class FakeBouquetDocument {
+  constructor() {
+    this.button = new FakeBouquetButton();
+    this.details = { hidden: true };
+    this.status = { textContent: '' };
+    this.listeners = {};
+  }
+
+  querySelector(selector) {
+    if (selector === '[data-bouquet-button]') return this.button;
+    if (selector === '#bouquet-details') return this.details;
+    if (selector === '[data-bouquet-status]') return this.status;
+    return null;
+  }
+
+  addEventListener(type, handler) {
+    this.listeners[type] = handler;
+  }
+
+  pressEscape() {
+    this.listeners.keydown?.({ key: 'Escape' });
+  }
+}
+
 test('opens a flower card and exposes its details', () => {
   assert.equal(typeof toggleFlowerCard, 'function');
 
@@ -104,6 +170,27 @@ test('announces a card without replacing the visible filter count', () => {
 
   assert.equal(documentObject.status.textContent, 'Showing all 13 flowers.');
   assert.equal(documentObject.cardStatus.textContent, 'Rose opened.');
+});
+
+test('opens the personal bouquet and closes it with Escape', () => {
+  assert.equal(typeof initializeBouquetReveal, 'function');
+
+  const documentObject = new FakeBouquetDocument();
+  initializeBouquetReveal(documentObject);
+  documentObject.button.click();
+
+  assert.equal(documentObject.button.getAttribute('aria-expanded'), 'true');
+  assert.equal(documentObject.details.hidden, false);
+  assert.equal(documentObject.button.hint.textContent, 'Close my bouquet');
+  assert.equal(documentObject.status.textContent, 'Bouquet note opened.');
+
+  documentObject.pressEscape();
+
+  assert.equal(documentObject.button.getAttribute('aria-expanded'), 'false');
+  assert.equal(documentObject.details.hidden, true);
+  assert.equal(documentObject.button.hint.textContent, 'Open my bouquet');
+  assert.equal(documentObject.status.textContent, 'Bouquet note closed.');
+  assert.equal(documentObject.button.focused, true);
 });
 
 test('filters flowers by meaning and occasion', () => {

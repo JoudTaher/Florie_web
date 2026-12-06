@@ -4,14 +4,14 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 const projectRoot = path.resolve(__dirname, '..');
-const pages = ['index.html', 'recommend.html'];
+const pages = ['index.html', 'recommend.html', 'bouquet.html'];
 const cssPath = path.join(projectRoot, 'css', 'style.css');
 
 function readPage(fileName) {
   return fs.readFileSync(path.join(projectRoot, fileName), 'utf8');
 }
 
-test('creates the catalog and recommendation pages', () => {
+test('creates the catalog, recommendation, and personal bouquet pages', () => {
   for (const fileName of pages) {
     assert.equal(
       fs.existsSync(path.join(projectRoot, fileName)),
@@ -65,7 +65,41 @@ test('keeps useful footer navigation without publishing local documentation', ()
     assert.match(html, /<nav\b[^>]*class="footer-nav"/);
     assert.match(html, /href="index\.html"/);
     assert.match(html, /href="recommend\.html"/);
+    assert.match(html, /href="bouquet\.html"/);
     assert.doesNotMatch(html, /href="docs\//);
+  }
+});
+
+test('builds the personal bouquet as an accessible disclosure with local artwork', () => {
+  const bouquetPath = path.join(projectRoot, 'bouquet.html');
+  const artworkPath = path.join(projectRoot, 'images', 'bouquets', 'my-bouquet.png');
+  const texturePath = path.join(projectRoot, 'images', 'Background', 'texture_Background.png');
+
+  assert.equal(fs.existsSync(bouquetPath), true, 'bouquet.html should exist');
+  assert.equal(fs.existsSync(artworkPath), true, 'the bouquet artwork should exist locally');
+  assert.equal(fs.existsSync(texturePath), true, 'the CSSmatic paper texture should exist locally');
+
+  const bouquet = readPage('bouquet.html');
+  const css = fs.readFileSync(cssPath, 'utf8');
+
+  assert.match(bouquet, /src="images\/bouquets\/my-bouquet\.png"/);
+  assert.match(bouquet, /<button\b[^>]*data-bouquet-button[^>]*aria-expanded="false"[^>]*aria-controls="bouquet-details"/s);
+  assert.match(bouquet, /id="bouquet-details"[^>]*data-bouquet-details[^>]*hidden/);
+  assert.match(css, /images\/Background\/texture_Background\.png/);
+});
+
+test('keeps the page white and places the paper texture on content surfaces', () => {
+  const css = fs.readFileSync(cssPath, 'utf8');
+
+  assert.match(css, /--page:\s*#fff;/);
+  assert.match(css, /body\s*\{[^}]*background:\s*var\(--page\);/s);
+
+  for (const selector of ['flower-card', 'form-surface', 'recommendation-card', 'bouquet-card']) {
+    assert.match(
+      css,
+      new RegExp(`\\.${selector}\\s*\\{[^}]*texture_Background\\.png`, 's'),
+      `${selector} should use the local paper texture`
+    );
   }
 });
 

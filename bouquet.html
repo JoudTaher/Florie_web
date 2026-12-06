@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Open Florie's personal bouquet of orchids, peonies, and lilies.">
+  <title>My Bouquet | Florie</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <a class="wordmark" href="index.html">Florie</a>
+    <nav aria-label="Main navigation">
+      <ul class="nav-list">
+        <li><a href="index.html">Flower catalog</a></li>
+        <li><a href="recommend.html">Find a flower</a></li>
+        <li><a href="bouquet.html" aria-current="page">My bouquet</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <section class="intro intro--narrow" aria-labelledby="bouquet-heading">
+      <h1 id="bouquet-heading">A bouquet I would choose.</h1>
+      <p>Orchid, peony, and lily come together with soft greenery. Open the bouquet to read why I chose them.</p>
+    </section>
+
+    <section class="bouquet-section" aria-label="My chosen bouquet">
+      <p class="visually-hidden" data-bouquet-status aria-live="polite"></p>
+
+      <article class="bouquet-card">
+        <button
+          class="bouquet-card__button"
+          type="button"
+          data-bouquet-button
+          aria-expanded="false"
+          aria-controls="bouquet-details"
+        >
+          <span class="bouquet-card__image-wrap">
+            <img src="images/bouquets/my-bouquet.png" alt="" width="900" height="900">
+          </span>
+          <span class="bouquet-card__name">Orchid, peony &amp; lily</span>
+          <span class="bouquet-card__hint" data-bouquet-hint>Open my bouquet</span>
+        </button>
+
+        <div class="bouquet-card__details" id="bouquet-details" data-bouquet-details hidden>
+          <p class="bouquet-card__inside-title">A note from my bouquet</p>
+          <p class="bouquet-card__meaning">Why I chose these flowers</p>
+          <!-- Replace the paragraph below with your own explanation. -->
+          <p>I chose this bouquet because the orchid feels graceful, the peonies bring warmth and abundance, and the lilies add a sense of renewal. The greenery lets each flower breathe while tying the arrangement together.</p>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div>
+      <p class="footer-wordmark">Florie</p>
+      <p>Flower meanings for thoughtful giving.</p>
+    </div>
+    <nav class="footer-nav" aria-label="Footer navigation">
+      <a href="index.html">Catalog</a>
+      <a href="recommend.html">Find a flower</a>
+      <a href="bouquet.html">My bouquet</a>
+    </nav>
+  </footer>
+</body>
+</html>
