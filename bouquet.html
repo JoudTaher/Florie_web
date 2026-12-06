@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Open Florie's personal bouquet of orchids, peonies, and lilies.">
   <title>My Bouquet | Florie</title>
+  <link rel="icon" type="image/png" href="images/brand/favicon.png">
   <link rel="stylesheet" href="css/style.css">
   <script src="js/script.js" defer></script>
 </head>
@@ -12,14 +13,19 @@
   <a class="skip-link" href="#main-content">Skip to main content</a>
 
   <header class="site-header">
-    <a class="wordmark" href="index.html">Florie</a>
-    <nav aria-label="Main navigation">
-      <ul class="nav-list">
-        <li><a href="index.html">Flower catalog</a></li>
-        <li><a href="recommend.html">Find a flower</a></li>
-        <li><a href="bouquet.html" aria-current="page">My bouquet</a></li>
-      </ul>
-    </nav>
+    <div class="header-art" aria-hidden="true">
+      <img src="images/brand/flower.avif" alt="" width="1275" height="1977">
+    </div>
+    <div class="site-header__content">
+      <a class="wordmark" href="index.html">Florie</a>
+      <nav aria-label="Main navigation">
+        <ul class="nav-list">
+          <li><a href="index.html">Collection</a></li>
+          <li><a href="recommend.html">Find a flower</a></li>
+          <li><a href="bouquet.html" aria-current="page">My bouquet</a></li>
+        </ul>
+      </nav>
+    </div>
   </header>
 
   <main id="main-content">
@@ -56,16 +62,23 @@
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div>
+  <footer class="site-footer" id="about-florie">
+    <div class="footer-intro">
       <p class="footer-wordmark">Florie</p>
-      <p>Flower meanings for thoughtful giving.</p>
+      <p class="footer-description">An exploration of flowers and their meanings.</p>
     </div>
-    <nav class="footer-nav" aria-label="Footer navigation">
-      <a href="index.html">Catalog</a>
-      <a href="recommend.html">Find a flower</a>
-      <a href="bouquet.html">My bouquet</a>
-    </nav>
+    <div class="footer-links">
+      <nav class="footer-nav" aria-label="Footer navigation">
+        <a href="index.html">Collection</a>
+        <a href="recommend.html">Find a flower</a>
+        <a href="bouquet.html">My bouquet</a>
+        <a href="#about-florie">About Florie</a>
+      </nav>
+      <div class="footer-meta">
+        <p>© 2026 Florie</p>
+        <p>Designed by Joud Taher</p>
+      </div>
+    </div>
   </footer>
 </body>
 </html>

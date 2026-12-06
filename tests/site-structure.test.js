@@ -21,7 +21,7 @@ test('creates the catalog, recommendation, and personal bouquet pages', () => {
   }
 });
 
-test('loads the shared CSS and JavaScript on both pages', () => {
+test('loads the shared CSS and JavaScript on all pages', () => {
   for (const fileName of pages) {
     const html = readPage(fileName);
 
@@ -59,15 +59,57 @@ test('uses the compact paired-field recommendation form', () => {
   assert.match(recommendation, /Age and gender are optional context and do not change your matches\./);
 });
 
-test('keeps useful footer navigation without publishing local documentation', () => {
+test('uses the supplied artwork in the shared header and favicon', () => {
+  const headerArtworkPath = path.join(projectRoot, 'images', 'brand', 'flower.avif');
+  const faviconPath = path.join(projectRoot, 'images', 'brand', 'favicon.png');
+
+  assert.equal(fs.existsSync(headerArtworkPath), true, 'the header artwork should exist locally');
+  assert.equal(fs.existsSync(faviconPath), true, 'the favicon should exist locally');
+
   for (const fileName of pages) {
     const html = readPage(fileName);
+    assert.match(html, /rel="icon"[^>]*href="images\/brand\/favicon\.png"/);
+    assert.match(html, /class="header-art"[^>]*>[\s\S]*src="images\/brand\/flower\.avif"/);
+    assert.match(html, /class="wordmark"[^>]*>Florie<\/a>/);
+  }
+});
+
+test('uses the complete understated footer without publishing local documentation', () => {
+  for (const fileName of pages) {
+    const html = readPage(fileName);
+    assert.match(html, /id="about-florie"/);
+    assert.match(html, /An exploration of flowers and their meanings\./);
     assert.match(html, /<nav\b[^>]*class="footer-nav"/);
-    assert.match(html, /href="index\.html"/);
-    assert.match(html, /href="recommend\.html"/);
-    assert.match(html, /href="bouquet\.html"/);
+    assert.match(html, /href="index\.html">Collection<\/a>/);
+    assert.match(html, /href="recommend\.html">Find a flower<\/a>/);
+    assert.match(html, /href="bouquet\.html">My bouquet<\/a>/);
+    assert.match(html, /href="#about-florie">About Florie<\/a>/);
+    assert.match(html, /© 2026 Florie/);
+    assert.match(html, /Designed by Joud Taher/);
     assert.doesNotMatch(html, /href="docs\//);
   }
+});
+
+test('removes redundant catalog filters and gives the flowers more room', () => {
+  const catalog = readPage('index.html');
+  const script = fs.readFileSync(path.join(projectRoot, 'js', 'script.js'), 'utf8');
+  const css = fs.readFileSync(cssPath, 'utf8');
+
+  assert.doesNotMatch(catalog, /catalog-filters|meaning-filter|occasion-filter|filter-status/);
+  assert.doesNotMatch(script, /function (filterFlowers|filterSummary|initializeFilters)\b/);
+  assert.match(css, /\.flower-grid\s*\{[^}]*grid-template-columns:\s*1fr;/s);
+  assert.match(css, /@media \(min-width:\s*34rem\)[\s\S]*?\.flower-grid\s*\{[^}]*repeat\(2,/s);
+  assert.match(css, /@media \(min-width:\s*48rem\)[\s\S]*?\.flower-grid\s*\{[^}]*repeat\(3,/s);
+  assert.doesNotMatch(css, /repeat\(4,\s*minmax\(0,\s*1fr\)\)/);
+});
+
+test('keeps an opened flower inside its two catalog columns at tablet widths', () => {
+  const css = fs.readFileSync(cssPath, 'utf8');
+
+  assert.match(
+    css,
+    /\.flower-card--open\s*\{[^}]*grid-template-columns:\s*minmax\(0,\s*0\.85fr\)\s+minmax\(0,\s*1\.15fr\);/s
+  );
 });
 
 test('builds the personal bouquet as an accessible disclosure with local artwork', () => {

@@ -38,36 +38,11 @@ function flowerCardMarkup(flower) {
   `;
 }
 
-function filterFlowers(flowerList, meaning = 'all', occasion = 'all') {
-  return flowerList.filter((flower) => {
-    const meaningMatches = meaning === 'all' || flower.meaningTags.includes(meaning);
-    const occasionMatches = occasion === 'all' || flower.occasionTags.includes(occasion);
-    return meaningMatches && occasionMatches;
-  });
-}
-
-function filterSummary(visibleFlowers, total) {
-  if (visibleFlowers.length === 0) {
-    return 'No flowers match those filters. Try another combination.';
-  }
-
-  if (visibleFlowers.length === total) {
-    return `Showing all ${total} flowers.`;
-  }
-
-  return `Showing ${visibleFlowers.length} of ${total} flowers.`;
-}
-
 function displayFlowerCards(documentObject, flowerList) {
   const catalog = documentObject.querySelector('#flower-catalog');
   if (!catalog) return;
 
   catalog.innerHTML = flowerList.map(flowerCardMarkup).join('');
-
-  const status = documentObject.querySelector('#filter-status');
-  if (status) {
-    status.textContent = `Showing ${flowerList.length} ${flowerList.length === 1 ? 'flower' : 'flowers'}.`;
-  }
 }
 
 function setFlowerCardState(documentObject, button, isOpen) {
@@ -152,29 +127,6 @@ function initializeBouquetReveal(documentObject) {
     setBouquetState(documentObject, button, false);
     button.focus();
   });
-}
-
-function initializeFilters(documentObject, flowerList) {
-  const meaningSelect = documentObject.querySelector('#meaning-filter');
-  const occasionSelect = documentObject.querySelector('#occasion-filter');
-  if (!meaningSelect || !occasionSelect) return;
-
-  const applyFilters = () => {
-    const visibleFlowers = filterFlowers(flowerList, meaningSelect.value, occasionSelect.value);
-    displayFlowerCards(documentObject, visibleFlowers);
-    connectFlowerButtons(documentObject);
-
-    const status = documentObject.querySelector('#filter-status');
-    if (status) {
-      status.textContent = filterSummary(visibleFlowers, flowerList.length);
-    }
-
-    meaningSelect.closest('.filter-field')?.classList.toggle('filter-field--active', meaningSelect.value !== 'all');
-    occasionSelect.closest('.filter-field')?.classList.toggle('filter-field--active', occasionSelect.value !== 'all');
-  };
-
-  meaningSelect.addEventListener('change', applyFilters);
-  occasionSelect.addEventListener('change', applyFilters);
 }
 
 const REQUIRED_RECOMMENDATION_FIELDS = ['purpose', 'occasion', 'relationship', 'closeness'];
@@ -302,7 +254,6 @@ function initializeRecommendationForm(documentObject, flowerList) {
 
 if (typeof document !== 'undefined' && typeof window !== 'undefined') {
   initializeCatalog(document, window.FLORIE_FLOWERS || []);
-  initializeFilters(document, window.FLORIE_FLOWERS || []);
   initializeRecommendationForm(document, window.FLORIE_FLOWERS || []);
   initializeBouquetReveal(document);
 }
@@ -310,14 +261,11 @@ if (typeof document !== 'undefined' && typeof window !== 'undefined') {
 if (typeof module !== 'undefined' && module.exports) {
   module.exports = {
     displayFlowerCards,
-    filterFlowers,
-    filterSummary,
     flowerCardMarkup,
     getMissingRequiredAnswers,
     getRecommendations,
     initializeCatalog,
     initializeBouquetReveal,
-    initializeFilters,
     initializeRecommendationForm,
     toggleFlowerCard
   };

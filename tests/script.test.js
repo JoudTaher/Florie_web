@@ -2,8 +2,6 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 
 const {
-  filterFlowers,
-  filterSummary,
   getMissingRequiredAnswers,
   getRecommendations,
   initializeBouquetReveal,
@@ -60,7 +58,6 @@ class FakeDocument {
       'rose-details': { hidden: true },
       'tulip-details': { hidden: true }
     };
-    this.status = { textContent: 'Showing all 13 flowers.' };
     this.cardStatus = { textContent: '' };
   }
 
@@ -69,7 +66,6 @@ class FakeDocument {
   }
 
   querySelector(selector) {
-    if (selector === '#filter-status') return this.status;
     if (selector === '#card-status') return this.cardStatus;
     if (selector.startsWith('#')) return this.details[selector.slice(1)] ?? null;
     return null;
@@ -164,11 +160,10 @@ test('opening another flower closes the first card', () => {
   assert.equal(documentObject.details['tulip-details'].hidden, false);
 });
 
-test('announces a card without replacing the visible filter count', () => {
+test('announces an opened card in its dedicated live region', () => {
   const documentObject = new FakeDocument();
   toggleFlowerCard(documentObject, documentObject.roseButton);
 
-  assert.equal(documentObject.status.textContent, 'Showing all 13 flowers.');
   assert.equal(documentObject.cardStatus.textContent, 'Rose opened.');
 });
 
@@ -191,22 +186,6 @@ test('opens the personal bouquet and closes it with Escape', () => {
   assert.equal(documentObject.button.hint.textContent, 'Open my bouquet');
   assert.equal(documentObject.status.textContent, 'Bouquet note closed.');
   assert.equal(documentObject.button.focused, true);
-});
-
-test('filters flowers by meaning and occasion', () => {
-  assert.deepEqual(
-    filterFlowers(flowers, 'gratitude', 'all').map((flower) => flower.name),
-    ['Rose', 'Daisy', 'Carnation', 'Camellia', 'Sunflower']
-  );
-
-  assert.deepEqual(
-    filterFlowers(flowers, 'all', 'sympathy').map((flower) => flower.name),
-    ['Lily', 'Chrysanthemum', 'Lavender', 'Hyacinth']
-  );
-});
-
-test('describes a zero-result filter clearly', () => {
-  assert.equal(filterSummary([], 12), 'No flowers match those filters. Try another combination.');
 });
 
 test('identifies an incomplete recommendation form', () => {

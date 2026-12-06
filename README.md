@@ -25,8 +25,8 @@ npm test
 ## Course concepts demonstrated
 
 - Semantic headings, navigation, buttons, forms, labels, fieldsets, and live status messages
-- CSS Grid for the responsive catalog and Flexbox for navigation, filters, form rows, and results
-- Media queries for two, three, and four catalog columns
+- CSS Grid for the responsive catalog and Flexbox for navigation, form rows, results, and footer content
+- Media queries for one, two, and three catalog columns
 - CSS animations, visible focus, and a reduced-motion alternative
 - JavaScript arrays, objects, loops, array methods, conditionals, event listeners, form data, sorting, and DOM updates
 
@@ -34,7 +34,8 @@ npm test
 
 - A flower card that blooms and unfolds into a handwritten botanical note
 - One consistent watercolor/colored-pencil illustration collection with recognizable natural colors
-- Meaning and occasion filters with a live result count
+- A spacious responsive flower collection that leads users to the separate recommendation form for guided matching
+- A shared botanical header, favicon, and credited editorial footer
 - A transparent rule-based recommendation form that explains why every result matched
 - A personal bouquet that blooms and unfolds into a written reflection
 - Wording that acknowledges flower meanings vary by culture, time, and flower color
