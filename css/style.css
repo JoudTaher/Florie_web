@@ -12,7 +12,8 @@
   --line: #ded4ca;
   --content-width: 74rem;
   --script-font: 'Snell Roundhand', 'Segoe Script', 'Brush Script MT', cursive;
-  --serif-font: Baskerville, 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Georgia, serif;
+  --heading-font: 'Cormorant Garamond', Georgia, serif;
+  --body-font: 'DM Sans', Arial, sans-serif;
 }
 
 *,
@@ -28,8 +29,9 @@
 html {
   color: var(--ink);
   background: var(--page);
-  font-family: var(--serif-font);
+  font-family: var(--body-font);
   font-size: clamp(1rem, 0.25vw + 0.95rem, 1.25rem);
+  font-weight: 400;
   line-height: 1.6;
 }
 
@@ -218,16 +220,16 @@ p {
 h1 {
   max-width: 18ch;
   margin-bottom: 1.25rem;
-  font-family: var(--serif-font);
+  font-family: var(--heading-font);
   font-size: clamp(2.25rem, 6vw, 4.4rem);
   line-height: 1.02;
   font-weight: 400;
 }
 
 h2 {
-  font-family: var(--serif-font);
+  font-family: var(--heading-font);
   font-size: clamp(1.85rem, 4vw, 2.35rem);
-  font-weight: 500;
+  font-weight: 400;
   line-height: 1.2;
 }
 
@@ -239,7 +241,7 @@ h2 {
 
 .text-link {
   font-size: clamp(1rem, 0.25vw + 0.95rem, 1.25rem);
-  font-weight: 700;
+  font-weight: 500;
 }
 
 .catalog-section,
@@ -384,7 +386,7 @@ h2 {
 .flower-card__details dt {
   color: var(--sage);
   font-size: 1rem;
-  font-weight: 600;
+  font-weight: 500;
 }
 
 .flower-card__details dd {
@@ -455,7 +457,7 @@ h2 {
 }
 
 label {
-  font-weight: 600;
+  font-weight: 500;
 }
 
 .optional {
@@ -487,7 +489,7 @@ select {
   background: var(--rose-dark);
   border: 0;
   border-radius: 0.35rem;
-  font-weight: 700;
+  font-weight: 500;
   cursor: pointer;
 }
 

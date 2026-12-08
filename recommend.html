@@ -6,12 +6,15 @@
   <meta name="description" content="Answer a few questions and let Florie suggest meaningful flowers.">
   <title>Find a Flower | Florie</title>
   <link rel="icon" type="image/png" href="images/brand/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400&amp;family=DM+Sans:wght@400;500&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
   <script src="js/flowers.js" defer></script>
   <script src="js/script.js" defer></script>
 </head>
 <body>
-  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <a class="skip-link" href="#recommendation-form">Skip to form</a>
 
   <header class="site-header">
     <div class="brand-lockup">
@@ -38,7 +41,7 @@
     </section>
 
     <section class="form-section" aria-label="Flower recommendation questions">
-      <form id="recommendation-form" class="form-surface">
+      <form id="recommendation-form" class="form-surface" tabindex="-1">
         <div class="form-row">
           <div class="field">
             <label for="age-group">Age group <span class="optional">(optional)</span></label>

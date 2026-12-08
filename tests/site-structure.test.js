@@ -153,6 +153,16 @@ test('uses the complete understated footer without publishing local documentatio
 
 test('reveals the skip link clearly when keyboard focus reaches it', () => {
   const css = fs.readFileSync(cssPath, 'utf8');
+  const catalog = readPage('index.html');
+  const recommendation = readPage('recommend.html');
+  const bouquet = readPage('bouquet.html');
+
+  assert.match(catalog, /class="skip-link" href="#flower-catalog">Skip to catalog<\/a>/);
+  assert.match(catalog, /id="flower-catalog"[^>]*tabindex="-1"/);
+  assert.match(recommendation, /class="skip-link" href="#recommendation-form">Skip to form<\/a>/);
+  assert.match(recommendation, /id="recommendation-form"[^>]*tabindex="-1"/);
+  assert.match(bouquet, /class="skip-link" href="#chosen-bouquet">Skip to bouquet<\/a>/);
+  assert.match(bouquet, /id="chosen-bouquet"[^>]*tabindex="-1"/);
 
   assert.match(
     css,
@@ -162,6 +172,27 @@ test('reveals the skip link clearly when keyboard focus reaches it', () => {
     css,
     /\.skip-link:focus,\s*\.skip-link:focus-visible\s*\{[^}]*opacity:\s*1;[^}]*transform:\s*translateY\(0\);/s
   );
+});
+
+test('uses Cormorant Garamond headings and DM Sans body copy', () => {
+  const css = fs.readFileSync(cssPath, 'utf8');
+  const numericWeights = [...css.matchAll(/font-weight:\s*(\d+)/g)].map((match) => Number(match[1]));
+
+  for (const fileName of pages) {
+    const html = readPage(fileName);
+    assert.match(
+      html,
+      /href="https:\/\/fonts\.googleapis\.com\/css2\?family=Cormorant\+Garamond:wght@400&amp;family=DM\+Sans:wght@400;500&amp;display=swap"/
+    );
+  }
+
+  assert.match(css, /--heading-font:\s*'Cormorant Garamond',\s*Georgia,\s*serif;/);
+  assert.match(css, /--body-font:\s*'DM Sans',\s*Arial,\s*sans-serif;/);
+  assert.match(css, /--script-font:\s*'Snell Roundhand'/);
+  assert.match(css, /html\s*\{[^}]*font-family:\s*var\(--body-font\);/s);
+  assert.match(css, /h1\s*\{[^}]*font-family:\s*var\(--heading-font\);[^}]*font-weight:\s*400;/s);
+  assert.match(css, /h2\s*\{[^}]*font-family:\s*var\(--heading-font\);[^}]*font-weight:\s*400;/s);
+  assert.ok(numericWeights.every((weight) => weight <= 500), 'DM Sans text should use only weights 400–500');
 });
 
 test('removes redundant catalog filters and gives the flowers more room', () => {
@@ -219,12 +250,12 @@ test('keeps the page white and places the paper texture on content surfaces', ()
   }
 });
 
-test('defines a serif interface and no visible text smaller than 16 pixels', () => {
+test('defines the requested font system and no visible text smaller than 16 pixels', () => {
   const css = fs.readFileSync(cssPath, 'utf8');
   const remSizes = [...css.matchAll(/font-size:\s*([0-9.]+)rem/g)].map((match) => Number(match[1]));
 
-  assert.match(css, /--serif-font:/);
-  assert.match(css, /font-family:\s*var\(--serif-font\)/);
+  assert.match(css, /--heading-font:/);
+  assert.match(css, /--body-font:/);
   assert.match(css, /html\s*\{[^}]*font-size:\s*clamp\(1rem,[^,]+,\s*1\.25rem\);/s);
   assert.ok(remSizes.length > 0);
   assert.ok(remSizes.every((size) => size >= 1), `found text below 16px: ${remSizes.filter((size) => size < 1)}`);

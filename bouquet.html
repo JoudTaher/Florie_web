@@ -6,11 +6,14 @@
   <meta name="description" content="Open Florie's personal bouquet of orchids, peonies, and lilies.">
   <title>My Bouquet | Florie</title>
   <link rel="icon" type="image/png" href="images/brand/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400&amp;family=DM+Sans:wght@400;500&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
   <script src="js/script.js" defer></script>
 </head>
 <body>
-  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <a class="skip-link" href="#chosen-bouquet">Skip to bouquet</a>
 
   <header class="site-header">
     <div class="brand-lockup">
@@ -36,7 +39,7 @@
       </div>
     </section>
 
-    <section class="bouquet-section" aria-label="My chosen bouquet">
+    <section class="bouquet-section" id="chosen-bouquet" aria-label="My chosen bouquet" tabindex="-1">
       <p class="visually-hidden" data-bouquet-status aria-live="polite"></p>
 
       <article class="bouquet-card">
