@@ -183,8 +183,10 @@ main {
   padding-block: clamp(4rem, 9vw, 7rem);
 }
 
-.intro--narrow {
-  padding-bottom: 2rem;
+.intro--catalog {
+  width: calc(100vw - 2rem);
+  margin-left: calc(50% - 50vw + 1rem);
+  padding-inline: clamp(1rem, 6vw, 8rem);
 }
 
 .intro__copy {
@@ -197,8 +199,14 @@ main {
   text-align: right;
 }
 
-.intro--narrow .intro__copy {
-  max-width: 32rem;
+.intro--centered {
+  justify-content: center;
+}
+
+.intro--centered .intro__copy {
+  align-items: center;
+  margin-inline: auto;
+  text-align: center;
 }
 
 h1,
@@ -251,6 +259,10 @@ h2 {
 
 .section-heading h2 {
   margin-bottom: 0;
+}
+
+.catalog-section .section-heading h2 {
+  font-size: clamp(1.5rem, 2.2vw, 1.9rem);
 }
 
 .flower-grid {
@@ -407,6 +419,7 @@ h2 {
 
 .form-section {
   max-width: 56rem;
+  margin-inline: auto;
 }
 
 .form-surface {
@@ -534,7 +547,15 @@ select {
   font-size: 1.2rem;
 }
 
+.bouquet-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
 .bouquet-card {
+  width: 100%;
   max-width: 42rem;
   margin-inline: auto;
   overflow: hidden;

@@ -107,6 +107,34 @@ test('lays out the desktop header in one row and keeps the body intro text-only'
   );
 });
 
+test('puts the catalog intro at the far right and centers the form and bouquet pages', () => {
+  const css = fs.readFileSync(cssPath, 'utf8');
+  const catalog = readPage('index.html');
+  const recommendation = readPage('recommend.html');
+  const bouquet = readPage('bouquet.html');
+
+  assert.match(catalog, /<section\b[^>]*class="intro intro--catalog"/);
+  assert.match(recommendation, /<section\b[^>]*class="intro intro--centered"/);
+  assert.match(bouquet, /<section\b[^>]*class="intro intro--centered"/);
+  assert.match(
+    css,
+    /\.intro--catalog\s*\{[^}]*width:\s*calc\(100vw - 2rem\);[^}]*margin-left:\s*calc\(50% - 50vw \+ 1rem\);[^}]*padding-inline:\s*clamp\(1rem,\s*6vw,\s*8rem\);/s
+  );
+  assert.match(
+    css,
+    /\.intro--centered\s+\.intro__copy\s*\{[^}]*align-items:\s*center;[^}]*margin-inline:\s*auto;[^}]*text-align:\s*center;/s
+  );
+  assert.match(css, /\.form-section\s*\{[^}]*max-width:\s*56rem;[^}]*margin-inline:\s*auto;/s);
+  assert.match(
+    css,
+    /\.bouquet-section\s*\{[^}]*display:\s*flex;[^}]*flex-direction:\s*column;[^}]*align-items:\s*center;[^}]*text-align:\s*center;/s
+  );
+  assert.match(
+    css,
+    /\.catalog-section\s+\.section-heading\s+h2\s*\{[^}]*font-size:\s*clamp\(1\.5rem,[^,]+,\s*1\.9rem\);/s
+  );
+});
+
 test('uses the complete understated footer without publishing local documentation', () => {
   for (const fileName of pages) {
     const html = readPage(fileName);
