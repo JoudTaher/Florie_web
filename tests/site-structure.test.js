@@ -59,11 +59,9 @@ test('uses the compact paired-field recommendation form', () => {
   assert.match(recommendation, /Age and gender are optional context and do not change your matches\./);
 });
 
-test('keeps the flower only in the Florie brand lockup and out of every page body', () => {
-  const brandArtworkPath = path.join(projectRoot, 'images', 'brand', 'flower.avif');
+test('keeps the Florie wordmark in the header and decorative artwork out of every page body', () => {
   const faviconPath = path.join(projectRoot, 'images', 'brand', 'favicon.png');
 
-  assert.equal(fs.existsSync(brandArtworkPath), true, 'the brand artwork should exist locally');
   assert.equal(fs.existsSync(faviconPath), true, 'the favicon should exist locally');
 
   for (const fileName of pages) {
@@ -72,10 +70,6 @@ test('keeps the flower only in the Florie brand lockup and out of every page bod
     assert.match(
       html,
       /<header\b[^>]*class="site-header"[^>]*>[\s\S]*class="wordmark"[^>]*>Florie<\/a>[\s\S]*<nav\b[^>]*aria-label="Main navigation"[\s\S]*<\/header>/
-    );
-    assert.match(
-      html,
-      /class="brand-lockup"[^>]*>[\s\S]*class="brand-flower"[^>]*>[\s\S]*src="images\/brand\/flower\.avif"[\s\S]*class="wordmark"[^>]*>Florie<\/a>/
     );
     assert.doesNotMatch(
       html,
