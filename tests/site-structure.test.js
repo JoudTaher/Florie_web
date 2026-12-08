@@ -59,11 +59,11 @@ test('uses the compact paired-field recommendation form', () => {
   assert.match(recommendation, /Age and gender are optional context and do not change your matches\./);
 });
 
-test('keeps the wordmark and navigation in the header while artwork joins the main intro', () => {
-  const headerArtworkPath = path.join(projectRoot, 'images', 'brand', 'flower.avif');
+test('keeps the flower only in the Florie brand lockup and out of every page body', () => {
+  const brandArtworkPath = path.join(projectRoot, 'images', 'brand', 'flower.avif');
   const faviconPath = path.join(projectRoot, 'images', 'brand', 'favicon.png');
 
-  assert.equal(fs.existsSync(headerArtworkPath), true, 'the header artwork should exist locally');
+  assert.equal(fs.existsSync(brandArtworkPath), true, 'the brand artwork should exist locally');
   assert.equal(fs.existsSync(faviconPath), true, 'the favicon should exist locally');
 
   for (const fileName of pages) {
@@ -79,16 +79,12 @@ test('keeps the wordmark and navigation in the header while artwork joins the ma
     );
     assert.doesNotMatch(
       html,
-      /<header\b[^>]*class="site-header"[^>]*>[\s\S]*class="header-art"[\s\S]*<\/header>/
-    );
-    assert.match(
-      html,
-      /<main\b[^>]*id="main-content"[^>]*>[\s\S]*<section\b[^>]*class="intro[^"]*"[^>]*>[\s\S]*class="header-art"[^>]*>[\s\S]*src="images\/brand\/flower\.avif"[\s\S]*class="intro__copy"[\s\S]*<h1\b/
+      /<main\b[^>]*id="main-content"[^>]*>[\s\S]*src="images\/brand\/flower\.avif"[\s\S]*<\/main>/
     );
   }
 });
 
-test('lays out the top header in one row and the intro artwork beside its copy', () => {
+test('lays out the desktop header in one row and keeps the body intro text-only', () => {
   const css = fs.readFileSync(cssPath, 'utf8');
 
   assert.match(
@@ -102,11 +98,12 @@ test('lays out the top header in one row and the intro artwork beside its copy',
   );
   assert.match(
     css,
-    /\.intro\s*\{[^}]*display:\s*grid;[^}]*grid-template-columns:[^;]+;[^}]*gap:\s*clamp\(2rem,\s*8vw,\s*8rem\);/s
+    /\.intro\s*\{[^}]*display:\s*flex;[^}]*justify-content:\s*flex-end;/s
   );
+  assert.doesNotMatch(css, /\.header-art\b/);
   assert.match(
     css,
-    /\.intro__copy\s*\{[^}]*display:\s*flex;[^}]*min-width:\s*0;[^}]*max-width:\s*32rem;[^}]*flex-direction:\s*column;[^}]*align-items:\s*flex-end;[^}]*justify-self:\s*end;[^}]*text-align:\s*right;/s
+    /\.intro__copy\s*\{[^}]*display:\s*flex;[^}]*min-width:\s*0;[^}]*max-width:\s*32rem;[^}]*flex-direction:\s*column;[^}]*align-items:\s*flex-end;[^}]*margin-left:\s*auto;[^}]*text-align:\s*right;/s
   );
 });
 
