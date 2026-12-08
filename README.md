@@ -2,7 +2,7 @@
 
 Florie is a three-page educational flower guide built with HTML, CSS, and JavaScript. The catalog contains 13 original watercolor-style flower illustrations. Each flower opens into a handwritten botanical note with its meaning, symbolism, scent, and suitable occasions.
 
-The second page asks about the gift and recommends three flowers. The matching is deliberately simple: purpose, occasion, relationship, closeness, color, and scent each count as one match. Results are sorted by the number of matches and explain every match they used. Age and gender are optional context and do not rank flowers.
+The second page asks about the gift and recommends three flowers. The matching is deliberately simple: purpose, occasion, relationship, closeness, color, and scent each count as one match. Results are sorted by the number of matches and displayed as three centered illustrations. Age and gender are optional context and do not rank flowers.
 
 The third page presents a personal bouquet of orchid, peony, lily, and greenery. Opening it reveals a note explaining the choice.
 
@@ -36,7 +36,7 @@ npm test
 - One consistent watercolor/colored-pencil illustration collection with recognizable natural colors
 - A spacious responsive flower collection that leads users to the separate recommendation form for guided matching
 - A shared wordmark/navigation header, botanical intro artwork, favicon, and credited editorial footer
-- A transparent rule-based recommendation form that explains why every result matched
+- A transparent rule-based recommendation form with a centered three-flower result row
 - A personal bouquet that blooms and unfolds into a written reflection
 - Wording that acknowledges flower meanings vary by culture, time, and flower color
 

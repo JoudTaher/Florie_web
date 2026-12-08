@@ -210,19 +210,16 @@ function getRecommendations(answers, flowerList) {
     .filter((result) => result.score > 0)
     .sort((first, second) => second.score - first.score || first.originalIndex - second.originalIndex)
     .slice(0, 3)
-    .map(({ originalIndex, ...result }) => result);
+    .map(({ flower, score }) => ({ flower, score }));
 }
 
 function recommendationMarkup(recommendation) {
-  const { flower, matches } = recommendation;
+  const { flower } = recommendation;
   return `
-    <article class="recommendation-card">
+    <article class="recommendation-result">
       <img src="${flower.image}" alt="" width="256" height="256" loading="lazy" decoding="async">
-      <div>
-        <h3>${flower.name}</h3>
-        <p class="recommendation-card__meaning">${flower.meaning}</p>
-        <p><strong>Why it fits:</strong> ${matches.join('; ')}.</p>
-      </div>
+      <h3>${flower.name}</h3>
+      <p class="recommendation-result__meaning">${flower.meaning}</p>
     </article>
   `;
 }
@@ -267,6 +264,7 @@ if (typeof module !== 'undefined' && module.exports) {
     initializeCatalog,
     initializeBouquetReveal,
     initializeRecommendationForm,
+    recommendationMarkup,
     toggleFlowerCard
   };
 }

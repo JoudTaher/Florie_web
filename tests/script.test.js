@@ -5,6 +5,7 @@ const {
   getMissingRequiredAnswers,
   getRecommendations,
   initializeBouquetReveal,
+  recommendationMarkup,
   toggleFlowerCard
 } = require('../js/script.js');
 const { flowers } = require('../js/flowers.js');
@@ -195,7 +196,7 @@ test('identifies an incomplete recommendation form', () => {
   );
 });
 
-test('returns three explained recommendations from completed answers', () => {
+test('ranks and returns the three strongest flower matches', () => {
   const answers = {
     purpose: 'love',
     occasion: 'anniversary',
@@ -207,9 +208,19 @@ test('returns three explained recommendations from completed answers', () => {
 
   const recommendations = getRecommendations(answers, flowers);
 
-  assert.equal(recommendations.length, 3);
-  assert.equal(recommendations[0].flower.name, 'Rose');
-  assert.ok(recommendations[0].matches.includes('expresses love'));
-  assert.ok(recommendations[0].matches.includes('fits an anniversary'));
-  assert.ok(recommendations[0].matches.includes('matches a red color preference'));
+  assert.deepEqual(
+    recommendations.map(({ flower, score }) => [flower.name, score]),
+    [['Rose', 6], ['Peony', 5], ['Camellia', 5]]
+  );
+  assert.ok(recommendations.every((recommendation) => !('matches' in recommendation)));
+});
+
+test('renders each match as an illustration, name, and meaning', () => {
+  const markup = recommendationMarkup({ flower: flowers[0], score: 4 });
+
+  assert.match(markup, /class="recommendation-result"/);
+  assert.match(markup, /images\/flowers\/rose\.png/);
+  assert.match(markup, /<h3>Rose<\/h3>/);
+  assert.match(markup, /Love and affection/);
+  assert.equal((markup.match(/<p\b/g) ?? []).length, 1);
 });
