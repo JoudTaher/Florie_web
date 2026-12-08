@@ -73,6 +73,10 @@ test('keeps the wordmark and navigation in the header while artwork joins the ma
       html,
       /<header\b[^>]*class="site-header"[^>]*>[\s\S]*class="wordmark"[^>]*>Florie<\/a>[\s\S]*<nav\b[^>]*aria-label="Main navigation"[\s\S]*<\/header>/
     );
+    assert.match(
+      html,
+      /class="brand-lockup"[^>]*>[\s\S]*class="brand-flower"[^>]*>[\s\S]*src="images\/brand\/flower\.avif"[\s\S]*class="wordmark"[^>]*>Florie<\/a>/
+    );
     assert.doesNotMatch(
       html,
       /<header\b[^>]*class="site-header"[^>]*>[\s\S]*class="header-art"[\s\S]*<\/header>/
@@ -90,6 +94,11 @@ test('lays out the top header in one row and the intro artwork beside its copy',
   assert.match(
     css,
     /\.site-header\s*\{[^}]*display:\s*flex;[^}]*align-items:\s*center;[^}]*justify-content:\s*space-between;/s
+  );
+  assert.match(css, /\.brand-lockup\s*\{[^}]*position:\s*relative;[^}]*display:\s*flex;/s);
+  assert.match(
+    css,
+    /\.brand-flower\s*\{[^}]*position:\s*absolute;[^}]*pointer-events:\s*none;/s
   );
   assert.match(
     css,
@@ -185,14 +194,15 @@ test('keeps the page white and places the paper texture on content surfaces', ()
   }
 });
 
-test('defines a serif interface and no text smaller than 14 pixels', () => {
+test('defines a serif interface and no visible text smaller than 16 pixels', () => {
   const css = fs.readFileSync(cssPath, 'utf8');
   const remSizes = [...css.matchAll(/font-size:\s*([0-9.]+)rem/g)].map((match) => Number(match[1]));
 
   assert.match(css, /--serif-font:/);
   assert.match(css, /font-family:\s*var\(--serif-font\)/);
+  assert.match(css, /html\s*\{[^}]*font-size:\s*clamp\(1rem,[^,]+,\s*1\.25rem\);/s);
   assert.ok(remSizes.length > 0);
-  assert.ok(remSizes.every((size) => size >= 0.875), `found text below 14px: ${remSizes.filter((size) => size < 0.875)}`);
+  assert.ok(remSizes.every((size) => size >= 1), `found text below 16px: ${remSizes.filter((size) => size < 1)}`);
 });
 
 test('lets an opened flower button shrink so its note stays visible', () => {

@@ -29,7 +29,7 @@ html {
   color: var(--ink);
   background: var(--page);
   font-family: var(--serif-font);
-  font-size: 1.0625rem;
+  font-size: clamp(1rem, 0.25vw + 0.95rem, 1.25rem);
   line-height: 1.6;
 }
 
@@ -107,6 +107,34 @@ main {
   margin-left: auto;
 }
 
+.brand-lockup {
+  position: relative;
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+}
+
+.brand-flower {
+  position: absolute;
+  z-index: 0;
+  top: 50%;
+  right: clamp(-5.75rem, -6vw, -4.5rem);
+  width: clamp(5.5rem, 8vw, 7.5rem);
+  height: clamp(7rem, 10vw, 9.5rem);
+  opacity: 0.82;
+  pointer-events: none;
+  transform: translateY(-50%) rotate(8deg);
+  -webkit-mask-image: radial-gradient(ellipse at center, #000 42%, transparent 82%);
+  mask-image: radial-gradient(ellipse at center, #000 42%, transparent 82%);
+}
+
+.brand-flower img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+
 .header-art {
   display: grid;
   width: 100%;
@@ -131,6 +159,8 @@ main {
 }
 
 .wordmark {
+  position: relative;
+  z-index: 1;
   flex: 0 0 auto;
   color: var(--ink);
   font-size: clamp(4.25rem, 11vw, 6.75rem);
@@ -151,6 +181,7 @@ main {
 .nav-list a {
   display: block;
   padding: 0.55rem 0.1rem 0.35rem;
+  font-size: clamp(1rem, 0.2vw + 0.95rem, 1.2rem);
   color: var(--ink);
   border-bottom: 0.12rem solid transparent;
   text-decoration: none;
@@ -213,10 +244,11 @@ h2 {
 .intro__copy > p {
   max-width: 29rem;
   color: var(--muted);
-  font-size: 1.12rem;
+  font-size: clamp(1.125rem, 0.35vw + 1rem, 1.45rem);
 }
 
 .text-link {
+  font-size: clamp(1rem, 0.25vw + 0.95rem, 1.25rem);
   font-weight: 700;
 }
 
@@ -309,7 +341,7 @@ h2 {
 
 .flower-card__hint {
   color: var(--muted);
-  font-size: 0.875rem;
+  font-size: 1rem;
 }
 
 .flower-card__details {
@@ -417,7 +449,7 @@ h2 {
 .context-note {
   margin: -0.65rem 0 1.5rem;
   color: var(--muted);
-  font-size: 0.875rem;
+  font-size: 1rem;
 }
 
 .field {
@@ -433,7 +465,7 @@ label {
 
 .optional {
   color: var(--muted);
-  font-size: 0.875rem;
+  font-size: 1rem;
   font-weight: 400;
 }
 
@@ -579,7 +611,7 @@ select {
 
 .bouquet-card__hint {
   color: var(--muted);
-  font-size: 0.875rem;
+  font-size: 1rem;
 }
 
 .bouquet-card__details {
@@ -672,6 +704,15 @@ select {
 @media (min-width: 34rem) {
   .flower-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 33.99rem) {
+  .brand-flower {
+    right: -1.25rem;
+    width: 3rem;
+    height: 4.5rem;
+    opacity: 0.55;
   }
 }
 
