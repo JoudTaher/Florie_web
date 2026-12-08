@@ -93,25 +93,41 @@ test('lays out the top header in one row and the intro artwork beside its copy',
   );
   assert.match(
     css,
-    /\.intro\s*\{[^}]*display:\s*grid;[^}]*grid-template-columns:[^;]+;/s
+    /\.intro\s*\{[^}]*display:\s*grid;[^}]*grid-template-columns:[^;]+;[^}]*gap:\s*clamp\(2rem,\s*8vw,\s*8rem\);/s
   );
-  assert.match(css, /\.intro__copy\s*\{[^}]*min-width:\s*0;/s);
+  assert.match(
+    css,
+    /\.intro__copy\s*\{[^}]*display:\s*flex;[^}]*min-width:\s*0;[^}]*max-width:\s*32rem;[^}]*flex-direction:\s*column;[^}]*align-items:\s*flex-end;[^}]*justify-self:\s*end;[^}]*text-align:\s*right;/s
+  );
 });
 
 test('uses the complete understated footer without publishing local documentation', () => {
   for (const fileName of pages) {
     const html = readPage(fileName);
-    assert.match(html, /id="about-florie"/);
+    assert.doesNotMatch(html, /about-florie/i);
     assert.match(html, /An exploration of flowers and their meanings\./);
     assert.match(html, /<nav\b[^>]*class="footer-nav"/);
     assert.match(html, /href="index\.html">Collection<\/a>/);
     assert.match(html, /href="recommend\.html">Find a flower<\/a>/);
     assert.match(html, /href="bouquet\.html">My bouquet<\/a>/);
-    assert.match(html, /href="#about-florie">About Florie<\/a>/);
+    assert.doesNotMatch(html, /About Florie/);
     assert.match(html, /© 2026 Florie/);
     assert.match(html, /Designed by Joud Taher/);
     assert.doesNotMatch(html, /href="docs\//);
   }
+});
+
+test('reveals the skip link clearly when keyboard focus reaches it', () => {
+  const css = fs.readFileSync(cssPath, 'utf8');
+
+  assert.match(
+    css,
+    /\.skip-link\s*\{[^}]*position:\s*fixed;[^}]*opacity:\s*0;[^}]*transform:\s*translateY\(-160%\);/s
+  );
+  assert.match(
+    css,
+    /\.skip-link:focus,\s*\.skip-link:focus-visible\s*\{[^}]*opacity:\s*1;[^}]*transform:\s*translateY\(0\);/s
+  );
 });
 
 test('removes redundant catalog filters and gives the flowers more room', () => {
