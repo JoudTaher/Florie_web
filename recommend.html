@@ -35,8 +35,8 @@
   <main id="main-content">
     <section class="intro intro--centered" aria-labelledby="form-heading">
       <div class="intro__copy">
-        <h1 id="form-heading">Who are the flowers for?</h1>
-        <p>Tell Florie a little about the person and the moment. Your answers will be used only to suggest flowers on this page.</p>
+        <h1 id="form-heading">Find the right flowers.</h1>
+        <p>For someone, for an occasion, or simply because.</p>
       </div>
     </section>
 
@@ -44,7 +44,7 @@
       <form id="recommendation-form" class="form-surface" tabindex="-1">
         <div class="form-row">
           <div class="field">
-            <label for="age-group">Age group <span class="optional">(optional)</span></label>
+            <label for="age-group">Age group</label>
             <select id="age-group" name="ageGroup">
               <option value="">Prefer not to say</option>
               <option value="child">Child</option>
@@ -55,7 +55,7 @@
           </div>
 
           <div class="field">
-            <label for="gender">Sex or gender <span class="optional">(optional)</span></label>
+            <label for="gender">Sex or gender</label>
             <select id="gender" name="gender">
               <option value="">Prefer not to say</option>
               <option value="woman">Woman</option>
@@ -65,8 +65,6 @@
             </select>
           </div>
         </div>
-        <p class="context-note">Age and gender are optional context and do not change your matches.</p>
-
         <div class="form-row">
           <div class="field">
             <label for="relationship">Your relationship</label>
@@ -122,7 +120,7 @@
 
         <div class="form-row">
           <div class="field">
-            <label for="color">A color <span class="optional">(optional)</span></label>
+            <label for="color">A color</label>
             <select id="color" name="color">
               <option value="">No preference</option>
               <option value="pink">Pink</option>
@@ -134,7 +132,7 @@
           </div>
 
           <div class="field">
-            <label for="scent">A scent <span class="optional">(optional)</span></label>
+            <label for="scent">A scent</label>
             <select id="scent" name="scent">
               <option value="">No preference</option>
               <option value="light">Light</option>
@@ -144,12 +142,11 @@
           </div>
         </div>
 
-        <p class="matching-explanation">Florie compares your answers with the catalog, then explains why each flower was chosen.</p>
-        <button class="primary-button" type="submit">Show me three flowers</button>
+        <button class="primary-button" type="submit">Find my flowers</button>
       </form>
 
       <section id="recommendation-results" class="results" aria-live="polite" hidden>
-        <h2 tabindex="-1">Your flower suggestions</h2>
+        <h2 tabindex="-1">Your flower selection</h2>
         <div data-results-list></div>
       </section>
     </section>

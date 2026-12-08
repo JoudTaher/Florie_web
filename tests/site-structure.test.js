@@ -49,14 +49,61 @@ test('keeps page copy flowing without artificial divider headings', () => {
   assert.doesNotMatch(recommendation, />\s*[1-4]\.\s/);
 });
 
-test('uses the compact paired-field recommendation form', () => {
+test('uses understated copy in the compact paired-field recommendation form', () => {
   const recommendation = readPage('recommend.html');
   const rowCount = (recommendation.match(/class="form-row"/g) ?? []).length;
 
   assert.match(recommendation, /<form\b[^>]*class="form-surface"/);
   assert.equal(rowCount, 4);
-  assert.match(recommendation, /class="matching-explanation"/);
-  assert.match(recommendation, /Age and gender are optional context and do not change your matches\./);
+  assert.match(recommendation, /<h1[^>]*>Find the right flowers\.<\/h1>/);
+  assert.match(recommendation, /For someone, for an occasion, or simply because\./);
+  assert.match(recommendation, /<button[^>]*>Find my flowers<\/button>/);
+  assert.match(recommendation, /<h2[^>]*>Your flower selection<\/h2>/);
+  assert.doesNotMatch(
+    recommendation,
+    /\(optional\)|Tell Florie|Florie compares|Show me three flowers|matching-explanation|context-note/i
+  );
+});
+
+test('keeps the recommendation form labelled, required where needed, and keyboard friendly', () => {
+  const recommendation = readPage('recommend.html');
+  const labelledSelects = [...recommendation.matchAll(/<label for="([^"]+)">[\s\S]*?<select id="([^"]+)"/g)];
+
+  assert.equal(labelledSelects.length, 8);
+  for (const match of labelledSelects) {
+    assert.equal(match[1], match[2], `label for ${match[1]} should match its select id`);
+  }
+
+  for (const id of ['relationship', 'closeness', 'purpose', 'occasion']) {
+    assert.match(recommendation, new RegExp(`<select id="${id}"[^>]*required`));
+  }
+
+  assert.match(recommendation, /id="recommendation-results"[^>]*aria-live="polite"/);
+});
+
+test('balances the catalog title and defines deliberate mobile layouts', () => {
+  const css = fs.readFileSync(cssPath, 'utf8');
+
+  assert.match(
+    css,
+    /\.intro--catalog h1\s*\{[^}]*width:\s*100%;[^}]*max-width:\s*none;[^}]*text-wrap:\s*balance;/s
+  );
+  assert.match(
+    css,
+    /@media \(max-width:\s*47\.99rem\)[\s\S]*?\.site-header\s*\{[^}]*flex-direction:\s*column;/s
+  );
+  assert.match(
+    css,
+    /@media \(max-width:\s*47\.99rem\)[\s\S]*?\.intro--catalog\s*\{[^}]*width:\s*100%;[^}]*margin-left:\s*0;/s
+  );
+  assert.match(
+    css,
+    /@media \(max-width:\s*47\.99rem\)[\s\S]*?\.form-row\s*\{[^}]*flex-direction:\s*column;/s
+  );
+  assert.match(
+    css,
+    /@media \(max-width:\s*47\.99rem\)[\s\S]*?\.recommendation-card\s*\{[^}]*flex-direction:\s*column;/s
+  );
 });
 
 test('keeps the Florie wordmark in the header and decorative artwork out of every page body', () => {
