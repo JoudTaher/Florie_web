@@ -59,7 +59,7 @@ test('uses the compact paired-field recommendation form', () => {
   assert.match(recommendation, /Age and gender are optional context and do not change your matches\./);
 });
 
-test('uses the supplied artwork in the shared header and favicon', () => {
+test('keeps the wordmark and navigation in the header while artwork joins the main intro', () => {
   const headerArtworkPath = path.join(projectRoot, 'images', 'brand', 'flower.avif');
   const faviconPath = path.join(projectRoot, 'images', 'brand', 'favicon.png');
 
@@ -69,9 +69,33 @@ test('uses the supplied artwork in the shared header and favicon', () => {
   for (const fileName of pages) {
     const html = readPage(fileName);
     assert.match(html, /rel="icon"[^>]*href="images\/brand\/favicon\.png"/);
-    assert.match(html, /class="header-art"[^>]*>[\s\S]*src="images\/brand\/flower\.avif"/);
-    assert.match(html, /class="wordmark"[^>]*>Florie<\/a>/);
+    assert.match(
+      html,
+      /<header\b[^>]*class="site-header"[^>]*>[\s\S]*class="wordmark"[^>]*>Florie<\/a>[\s\S]*<nav\b[^>]*aria-label="Main navigation"[\s\S]*<\/header>/
+    );
+    assert.doesNotMatch(
+      html,
+      /<header\b[^>]*class="site-header"[^>]*>[\s\S]*class="header-art"[\s\S]*<\/header>/
+    );
+    assert.match(
+      html,
+      /<main\b[^>]*id="main-content"[^>]*>[\s\S]*<section\b[^>]*class="intro[^"]*"[^>]*>[\s\S]*class="header-art"[^>]*>[\s\S]*src="images\/brand\/flower\.avif"[\s\S]*class="intro__copy"[\s\S]*<h1\b/
+    );
   }
+});
+
+test('lays out the top header in one row and the intro artwork beside its copy', () => {
+  const css = fs.readFileSync(cssPath, 'utf8');
+
+  assert.match(
+    css,
+    /\.site-header\s*\{[^}]*display:\s*flex;[^}]*align-items:\s*center;[^}]*justify-content:\s*space-between;/s
+  );
+  assert.match(
+    css,
+    /\.intro\s*\{[^}]*display:\s*grid;[^}]*grid-template-columns:[^;]+;/s
+  );
+  assert.match(css, /\.intro__copy\s*\{[^}]*min-width:\s*0;/s);
 });
 
 test('uses the complete understated footer without publishing local documentation', () => {

@@ -35,7 +35,7 @@ npm test
 - A flower card that blooms and unfolds into a handwritten botanical note
 - One consistent watercolor/colored-pencil illustration collection with recognizable natural colors
 - A spacious responsive flower collection that leads users to the separate recommendation form for guided matching
-- A shared botanical header, favicon, and credited editorial footer
+- A shared wordmark/navigation header, botanical intro artwork, favicon, and credited editorial footer
 - A transparent rule-based recommendation form that explains why every result matched
 - A personal bouquet that blooms and unfolds into a written reflection
 - Wording that acknowledges flower meanings vary by culture, time, and flower color
