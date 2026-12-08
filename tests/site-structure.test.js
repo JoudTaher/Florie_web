@@ -17,7 +17,7 @@ test('provides all three pages with their shared assets', () => {
     assert.equal(fs.existsSync(path.join(projectRoot, fileName)), true, `${fileName} should exist`);
 
     const html = readPage(fileName);
-    assert.match(html, /href="css\/style\.css"/);
+    assert.match(html, /href="css\/style\.css\?v=2"/);
     assert.match(html, /src="js\/script\.js(?:\?v=\d+)?"/);
     assert.match(html, /rel="icon"[^>]*href="images\/brand\/favicon\.png"/);
   }
@@ -150,6 +150,15 @@ test('uses Flexbox and media queries for the shared mobile layout', () => {
   assert.match(css, /@media \(max-width:\s*47\.99rem\)[\s\S]*?\.site-header\s*\{[^}]*flex-direction:\s*column;/s);
   assert.match(css, /@media \(max-width:\s*47\.99rem\)[\s\S]*?\.form-row\s*\{[^}]*flex-direction:\s*column;/s);
   assert.match(css, /@media \(max-width:\s*47\.99rem\)[\s\S]*?\.primary-button\s*\{[^}]*width:\s*100%;/s);
+});
+
+test('keeps shared navigation links usable on narrow phones', () => {
+  assert.match(css, /\.nav-list a\s*\{[^}]*min-height:\s*2\.75rem;/s);
+  assert.match(css, /\.footer-nav a\s*\{[^}]*min-height:\s*2\.75rem;/s);
+  assert.match(
+    css,
+    /@media \(max-width:\s*47\.99rem\)[\s\S]*?\.nav-list\s*\{[^}]*flex-wrap:\s*nowrap;[^}]*gap:\s*0\.5rem;/s
+  );
 });
 
 test('provides page-specific skip links with a visible focus state', () => {

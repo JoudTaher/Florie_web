@@ -163,8 +163,10 @@ main {
 }
 
 .nav-list a {
-  display: block;
+  display: flex;
+  min-height: 2.75rem;
   padding: 0.55rem 0.1rem 0.35rem;
+  align-items: center;
   font-size: clamp(1rem, 0.2vw + 0.95rem, 1.2rem);
   color: var(--ink);
   border-bottom: 0.12rem solid transparent;
@@ -698,6 +700,9 @@ select {
 }
 
 .footer-nav a {
+  display: flex;
+  min-height: 2.75rem;
+  align-items: center;
   color: var(--ink);
 }
 
@@ -735,7 +740,8 @@ select {
   }
 
   .nav-list {
-    gap: 0.25rem 1rem;
+    flex-wrap: nowrap;
+    gap: 0.5rem;
     justify-content: flex-start;
   }
 
