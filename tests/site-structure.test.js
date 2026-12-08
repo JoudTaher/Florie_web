@@ -134,6 +134,15 @@ test('builds the personal bouquet as an accessible disclosure', () => {
   assert.match(css, /\.bouquet-section\s*\{[^}]*align-items:\s*center;[^}]*text-align:\s*center;/s);
 });
 
+test('uses valid neutral containers for the catalog and bouquet card', () => {
+  const catalog = readPage('index.html');
+  const bouquet = readPage('bouquet.html');
+
+  assert.match(catalog, /<div id="flower-catalog" class="flower-grid" tabindex="-1"><\/div>/);
+  assert.match(bouquet, /<div class="bouquet-card">[\s\S]*?<\/div>\s*<\/section>/);
+  assert.doesNotMatch(bouquet, /<article class="bouquet-card">/);
+});
+
 test('uses a white page with paper texture on the interactive content surfaces', () => {
   assert.match(css, /--page:\s*#fff;/);
   assert.match(css, /body\s*\{[^}]*background:\s*var\(--page\);/s);
