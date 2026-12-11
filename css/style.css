@@ -1,15 +1,15 @@
 :root {
   --ink: #342d2a;
-  --muted: #6f625d;
+  --muted: #5c504b;
   --page: #fff;
   --paper: #f8f3ea;
   --footer: #fbf6ee;
   --card: #fffdf8;
   --rose: #a95f68;
-  --rose-dark: #7f4049;
+  --rose-dark: #713b45;
   --rose-soft: #f2dfe0;
-  --sage: #647260;
-  --line: #e6ddd5;
+  --sage: #4e5e4f;
+  --line: #998980;
   --content-width: 74rem;
   --script-font: 'Snell Roundhand', 'Segoe Script', 'Brush Script MT', cursive;
   --heading-font: 'Cormorant Garamond', Georgia, serif;
@@ -296,7 +296,7 @@ h2 {
     linear-gradient(rgb(248 243 234 / 72%), rgb(248 243 234 / 72%)),
     url('../images/Background/texture_Background.png');
   background-size: auto, 38rem 38rem;
-  border: 0.08rem solid rgb(222 212 202 / 65%);
+  border: 0.08rem solid var(--line);
   border-radius: 0.3rem;
   box-shadow: 0 0.25rem 1rem rgb(63 46 42 / 5%);
   perspective: 70rem;
@@ -573,7 +573,7 @@ select {
     linear-gradient(rgb(248 243 234 / 72%), rgb(248 243 234 / 72%)),
     url('../images/Background/texture_Background.png');
   background-size: auto, 38rem 38rem;
-  border: 0.08rem solid rgb(222 212 202 / 75%);
+  border: 0.08rem solid var(--line);
   border-radius: 0.3rem;
   box-shadow: 0 0.75rem 2rem rgb(63 46 42 / 8%);
   perspective: 70rem;
