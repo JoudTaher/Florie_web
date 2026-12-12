@@ -66,14 +66,12 @@ select {
   color: var(--paper);
   background: var(--ink);
   border-radius: 0.4rem;
-  opacity: 0;
   transform: translateY(-160%);
-  transition: opacity 160ms ease, transform 160ms ease;
+  transition: transform 160ms ease;
 }
 
 .skip-link:focus,
 .skip-link:focus-visible {
-  opacity: 1;
   transform: translateY(0);
 }
 

@@ -184,7 +184,7 @@ test('provides page-specific skip links with a visible focus state', () => {
     assert.match(html, new RegExp(`id="${id}"[^>]*tabindex="-1"`));
   }
 
-  assert.match(css, /\.skip-link\s*\{[^}]*position:\s*fixed;[^}]*opacity:\s*0;[^}]*transform:\s*translateY\(-160%\);/s);
-  assert.match(css, /\.skip-link:focus,[\s\S]*?\.skip-link:focus-visible\s*\{[^}]*opacity:\s*1;[^}]*transform:\s*translateY\(0\);/s);
+  assert.match(css, /\.skip-link\s*\{[^}]*position:\s*fixed;[^}]*transform:\s*translateY\(-160%\);/s);
+  assert.match(css, /\.skip-link:focus,[\s\S]*?\.skip-link:focus-visible\s*\{[^}]*transform:\s*translateY\(0\);/s);
   assert.match(css, /@media \(prefers-reduced-motion:\s*reduce\)/);
 });
